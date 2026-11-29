@@ -40,7 +40,7 @@ export async function POST(request) {
       result = await cancelBooking(id, email);
     } catch (error) {
       console.error('orsbuilds cancel error:', error?.message);
-      throw new FormError('A lemondás most nem sikerült. Kérjük, próbáld újra később, vagy írj az info.orsbuilds@gmail.com címre.', 503);
+      throw new FormError('A lemondás most nem sikerült. Kérjük, próbáld újra később, vagy írj az info.orsdigital@gmail.com címre.', 503);
     }
     if (!result.ok) {
       throw new FormError(result.reason === 'past'

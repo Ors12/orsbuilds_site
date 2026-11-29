@@ -149,7 +149,7 @@ async function handleBooking({ field, name, email, phone, ip }) {
   } catch (error) {
     console.error('orsbuilds booking admin email error:', error?.message);
     await removeBooking(booking).catch((cleanupError) => console.error('orsbuilds booking rollback error:', cleanupError?.message));
-    throw new FormError('A foglalást most nem sikerült elküldeni, ezért az időpont nem lett lefoglalva. Kérjük, próbáld újra később, vagy írj az info.orsbuilds@gmail.com címre.', 503);
+    throw new FormError('A foglalást most nem sikerült elküldeni, ezért az időpont nem lett lefoglalva. Kérjük, próbáld újra később, vagy írj az info.orsdigital@gmail.com címre.', 503);
   }
 
   try {

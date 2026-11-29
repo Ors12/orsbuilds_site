@@ -1,6 +1,6 @@
 // ORS Digital szerveroldali beállítások. A titkos értékek környezeti változókból jönnek.
 export const config = {
-  recipient: 'info.orsbuilds@gmail.com',
+  recipient: 'info.orsdigital@gmail.com',
   fromName: 'ORS Digital weboldal',
   successUrl: '/koszonjuk.html',
   bookingSuccessUrl: '/foglalas-sikeres.html',

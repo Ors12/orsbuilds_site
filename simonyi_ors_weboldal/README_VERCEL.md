@@ -12,7 +12,7 @@ legacy-php/    a korábbi PHP-s háttér, csak referenciaként; Vercelen nem fut
 | Változó | Jelentés |
 |---|---|
 | `ORSBUILDS_SMTP_HOST` | pl. `smtp.gmail.com` |
-| `ORSBUILDS_SMTP_USERNAME` | pl. `info.orsbuilds@gmail.com` |
+| `ORSBUILDS_SMTP_USERNAME` | pl. `info.orsdigital@gmail.com` |
 | `ORSBUILDS_SMTP_PASSWORD` | Google alkalmazásjelszó (szóközök nélkül) |
 | `ORSBUILDS_SMTP_FROM` | feladó (alapból a felhasználónév) |
 | `ORSBUILDS_SMTP_PORT` / `ORSBUILDS_SMTP_ENCRYPTION` | alapból `587` / `tls` (`465` esetén `ssl`) |
@@ -23,7 +23,7 @@ legacy-php/    a korábbi PHP-s háttér, csak referenciaként; Vercelen nem fut
 ## Foglalások tárolása
 Privát Vercel Blob tárban: `bookings/records/<dátum>/<azonosító>.json` (a teljes foglalás) és
 `bookings/slots/<dátum>/<HHMM>.json` (foglalt 30 perces cellák, ezek biztosítják, hogy két ember ne foglalhassa le ugyanazt).
-Minden foglalásról e-mail is megy az `info.orsbuilds@gmail.com` címre.
+Minden foglalásról e-mail is megy az `info.orsdigital@gmail.com` címre.
 
 ## Tesztek
 `npm test` (a foglalási logikát és az admin munkamenetet ellenőrzi).
