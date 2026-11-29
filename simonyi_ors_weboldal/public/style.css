@@ -1462,3 +1462,11 @@ main .hero > div:first-child { animation: hero-in 1s cubic-bezier(.16, .84, .3, 
 .brand-image img { height: 58px; width: auto; display: block; }
 .footer-brandcol .footer-mini-brand img { height: 104px; }
 @media (max-width: 560px) { .brand-image img { height: 52px; } }
+
+/* Bemutatkozunk: középre igazított nyitó rész */
+.ab-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: clamp(24px, 4vw, 40px); }
+.ab-hero .ab-card { width: min(100%, 340px); }
+.ab-intro { display: grid; justify-items: center; }
+.ab-intro .lead { margin-inline: auto; }
+.ab-intro .actions { justify-content: center; }
+.ab-punch { margin-bottom: clamp(36px, 6vw, 72px); }
