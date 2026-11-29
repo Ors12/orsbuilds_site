@@ -1466,3 +1466,18 @@ main .hero > div:first-child { animation: hero-in 1s cubic-bezier(.16, .84, .3, 
 /* Bemutatkozunk: kártya jobb oldalon, a kép a kártyán belül középen */
 .ab-card img { display: block; margin-inline: auto; }
 .ab-punch { margin-bottom: clamp(36px, 6vw, 72px); }
+
+/* pixelmix.hu ihlette: sarokjelek a hero körül, kérdéssel induló szolgáltatáskártyák */
+.hero { position: relative; }
+.hero-corner { position: absolute; width: 34px; height: 34px; border: 0 solid var(--nb-line); pointer-events: none; }
+.c-tl { top: clamp(14px, 3vw, 36px); left: 0; border-top-width: 5px; border-left-width: 5px; }
+.c-tr { top: clamp(14px, 3vw, 36px); right: 0; border-top-width: 5px; border-right-width: 5px; }
+.c-bl { bottom: clamp(14px, 3vw, 36px); left: 0; border-bottom-width: 5px; border-left-width: 5px; }
+.c-br { bottom: clamp(14px, 3vw, 36px); right: 0; border-bottom-width: 5px; border-right-width: 5px; }
+@media (max-width: 820px) { .hero-corner { width: 22px; height: 22px; } .hero-corner.c-tl, .hero-corner.c-tr, .hero-corner.c-bl, .hero-corner.c-br { border-width: 0; } .c-tl { border-top-width: 4px; border-left-width: 4px; } .c-tr { border-top-width: 4px; border-right-width: 4px; } .c-bl { border-bottom-width: 4px; border-left-width: 4px; } .c-br { border-bottom-width: 4px; border-right-width: 4px; } }
+html[data-theme="dark"] .hero-corner { border-color: var(--mark); }
+.what-label { display: inline-block; margin-bottom: 14px; padding: 3px 12px; background: var(--mark); color: var(--ink); border: 2px solid var(--nb-line); border-radius: 999px; font-weight: 800; font-size: .85rem; }
+.what-card h3 { font-size: 1.35rem; line-height: 1.25; }
+.what-promise { margin: 0 0 18px !important; font-weight: 700; opacity: 1 !important; }
+.what-link { display: inline-block; font-weight: 800; color: var(--ink); border-bottom: 3px solid var(--mark); }
+.what-card:hover .what-link { background: var(--mark); }
