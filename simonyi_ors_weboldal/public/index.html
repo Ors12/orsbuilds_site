@@ -2,7 +2,7 @@
 <html lang="hu"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kezdőlap | ORS Digital</title><meta name="description" content="Simonyi Örs portfóliója: webfejlesztési projektek, technológiai érdeklődés és egyedi weboldalkészítési szolgáltatások.">
-<meta name="robots" content="index,follow"><meta name="theme-color" content="#14302b">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#040F28">
 <meta property="og:type" content="website"><meta property="og:title" content="Kezdőlap | ORS Digital">
 <meta property="og:description" content="Simonyi Örs, az ORS Digital alapítója és ügyvezetője. Modern, egyedi digitális megoldások és weboldalak vállalkozások számára."><meta property="og:locale" content="hu_HU">
 
@@ -10,9 +10,16 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="vendor/fontawesome/css/fontawesome.min.css"><link rel="stylesheet" href="vendor/fontawesome/css/solid.min.css"><link rel="stylesheet" href="vendor/fontawesome/css/brands.min.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="webuild.css">
 <script src="theme.js"></script></head><body>
-<a class="skip-link" href="#main-content">Ugrás a tartalomhoz</a><header class="topbar"><div class="wrap nav">
+<a class="skip-link" href="#main-content">Ugrás a tartalomhoz</a><div class="wb-topinfo"><div class="wb-topinfo-row">
+<div class="wb-topinfo-item"><i class="fa-solid fa-user-tie" aria-hidden="true"></i><div><h6 translate="no">ORS Digital</h6><span translate="no">Simonyi Örs</span></div></div>
+<div class="wb-topinfo-item"><i class="fa-solid fa-envelope-open" aria-hidden="true"></i><div><h6>E-mail</h6><span><a href="mailto:info.orsdigital@gmail.com">info.orsdigital@gmail.com</a></span></div></div>
+<div class="wb-topinfo-item"><i class="fa-solid fa-phone-volume" aria-hidden="true"></i><div><h6>Telefon</h6><span><a href="tel:+36206181880">06 20 618 1880</a></span></div></div>
+</div></div>
+<header class="topbar wb-navbar"><div class="wrap nav">
 <a class="brand brand-image" href="index.html" aria-label="ORS Digital – főoldal"><img src="assets/ors-digital-logo.png" alt="ORS Digital logó"></a>
 <button class="menu" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="site-navigation">Menü ☰</button>
 <nav class="links" id="site-navigation"><a href="index.html" class="active">Kezdőlap</a>
@@ -20,83 +27,124 @@
 <a href="projektek.html" class="">Projektek</a>
 <a href="szolgaltatasok.html" class="">Szolgáltatások</a>
 
-<a href="kapcsolat.html" class="">Kapcsolat</a></nav></div></header>
+<a href="kapcsolat.html" class="">Kapcsolat</a></nav><a class="wb-nav-cta" href="szolgaltatasok.html#idopontfoglalas">Időpontot foglalok <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></header>
 <main id="main-content" >
-<section class="wrap hero">
-<span class="hero-corner c-tl" aria-hidden="true"></span><span class="hero-corner c-tr" aria-hidden="true"></span><span class="hero-corner c-bl" aria-hidden="true"></span><span class="hero-corner c-br" aria-hidden="true"></span>
-<div>
+<section class="wb-hero" data-wb-carousel aria-label="Kiemelt">
+<div class="wb-slide active">
+<img src="assets/hero-tech-wave.gif" alt="" width="960" height="420">
+<div class="wb-caption"><div class="wb-caption-inner">
 <p class="hero-hello"><span class="hello-wave">Szia!</span> <span class="hello-lead">Az oldalaim</span> <span class="rotor"><span>gyorsak</span><span>egyediek</span><span>keresőbarátok</span><span>ügyfélhozók</span></span></p>
 <h1>Weboldalakat és webshopokat készítek vállalkozásoknak.</h1>
-<p class="lead">Simonyi Örs vagyok, az ORS Digital alapítója. Minden oldalt nulláról, egyedi kóddal építek fel. Az első egyeztetés ingyenes, utána személyre szabott ajánlatot kapsz.</p>
 <div class="actions"><a class="btn" href="szolgaltatasok.html#idopontfoglalas">Időpontot foglalok</a><a class="btn secondary" href="projektek.html">Munkáim</a><a class="btn secondary" href="szolgaltatasok.html#arak">Árak</a></div>
+</div></div>
 </div>
-<aside class="hero-pitch" aria-label="Amit kapsz tőlem">
-<p class="pitch-title">Weboldal, ami ügyfelet hoz.</p>
-<ul>
-<li><strong>Ingyenes első egyeztetés.</strong> Megbeszéljük, mire van szükséged, kötelezettség nélkül.</li>
-<li><strong>Személyre szabott ajánlat.</strong> Csak azért fizetsz, amire az oldalnak tényleg szüksége van.</li>
-<li><strong>Egyedi kód, nulláról.</strong> Minden oldalt magam építek fel, a céljaidhoz szabva.</li>
-<li><strong>Időpontfoglalás az oldalon.</strong> Az ügyfeleid maguktól foglalnak, te csak a naptárat nézed.</li>
-</ul>
-<a class="pitch-cta" href="szolgaltatasok.html#idopontfoglalas">Foglalj ingyenes egyeztetést</a>
-</aside>
+<div class="wb-slide" aria-hidden="true">
+<img src="assets/webuild/slide-2.jpg" alt="" width="1600" height="900" loading="lazy">
+<div class="wb-caption"><div class="wb-caption-inner">
+<i class="fa-solid fa-laptop-code wb-caption-icon" aria-hidden="true"></i>
+<p class="wb-caption-title">Weboldal, ami ügyfelet hoz.</p>
+<div class="actions"><a class="btn" href="szolgaltatasok.html#idopontfoglalas">Foglalj ingyenes egyeztetést</a></div>
+</div></div>
+</div>
+<button class="wb-ctrl prev" type="button" aria-label="Előző"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+<button class="wb-ctrl next" type="button" aria-label="Következő"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
 </section>
-<div class="ticker" data-ticker aria-label="Amit kapsz: SEO, weboldal, webshop, keresőbarát és mobilbarát felépítés"><div class="ticker-track" aria-hidden="true"><span>SEO</span><span>Weboldal</span><span>Webshop</span><span>Keresőbarát</span><span>Mobilbarát</span><span>Gyors betöltés</span><span>Egyedi dizájn</span><span>Google-találat</span><span>Időpontfoglalás</span><span>Több ügyfél</span></div></div>
-<section class="facts" aria-label="Röviden az ajánlatomról"><div class="wrap facts-grid">
+
+<section class="wb-section">
+<div class="wb-about">
+<div>
+<h2 class="wb-display">Amit kapsz tőlem</h2>
+<p class="lead">Simonyi Örs vagyok, az ORS Digital alapítója. Minden oldalt nulláról, egyedi kóddal építek fel. Az első egyeztetés ingyenes, utána személyre szabott ajánlatot kapsz.</p>
+<ul class="wb-checks">
+<li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Ingyenes első egyeztetés.</strong> Megbeszéljük, mire van szükséged, kötelezettség nélkül.</span></li>
+<li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Személyre szabott ajánlat.</strong> Csak azért fizetsz, amire az oldalnak tényleg szüksége van.</span></li>
+<li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Egyedi kód, nulláról.</strong> Minden oldalt magam építek fel, a céljaidhoz szabva.</span></li>
+<li><i class="fa-solid fa-check" aria-hidden="true"></i><span><strong>Időpontfoglalás az oldalon.</strong> Az ügyfeleid maguktól foglalnak, te csak a naptárat nézed.</span></li>
+</ul>
+<a class="btn" href="szolgaltatasok.html#idopontfoglalas">Foglalj ingyenes egyeztetést</a>
+</div>
+<div class="wb-about-media"><div class="wb-about-bg bg-dark-radial"><img src="assets/about-workspace.webp" alt="" width="1062" height="735" loading="lazy"></div></div>
+</div>
+</section>
+
+<div class="ticker wb-section-ticker" data-ticker aria-label="Amit kapsz: SEO, weboldal, webshop, keresőbarát és mobilbarát felépítés"><div class="ticker-track" aria-hidden="true"><span>SEO</span><span>Weboldal</span><span>Webshop</span><span>Keresőbarát</span><span>Mobilbarát</span><span>Gyors betöltés</span><span>Egyedi dizájn</span><span>Google-találat</span><span>Időpontfoglalás</span><span>Több ügyfél</span></div></div>
+
+<section class="wb-facts" aria-label="Röviden az ajánlatomról"><div class="wb-facts-grid">
 <div><strong>50 000 Ft-tól</strong><span>induló ár, domain és tárhely benne</span></div>
 <div><strong>1–2 munkanap</strong><span>alatt válaszolok az üzenetekre</span></div>
 <div><strong>0 Ft</strong><span>az első egyeztetés, kötelezettség nélkül</span></div>
 <div><strong>3 élő oldal</strong><span>megnézhető, kipróbálható mintamunka</span></div>
 </div></section>
-<section class="wrap section what" aria-labelledby="what-title">
-<div class="section-head"><h2 id="what-title">Mit építek neked?</h2></div>
-<div class="what-grid">
-<a class="what-card" href="szolgaltatasok.html#arak"><span class="what-label">Weboldal</span><h3>Nem találnak meg a Google-ben?</h3><p class="what-promise">Gyors, keresőbarát oldalt építek, amit megtalálnak.</p><span class="what-link">Megnézem az árakat</span></a>
-<a class="what-card" href="szolgaltatasok.html"><span class="what-label">Webshop</span><h3>Nehéz kezelni a webshopodat?</h3><p class="what-promise">Termékek, kosár és fizetés egy helyen, amit könnyen kezelsz.</p><span class="what-link">Webshopot kérek</span></a>
-<a class="what-card" href="szolgaltatasok.html#idopontfoglalas"><span class="what-label">Időpontfoglalás</span><h3>Telefonon foglalnak időpontot?</h3><p class="what-promise">Az ügyfeleid maguktól foglalnak, te csak a naptárat nézed.</p><span class="what-link">Megnézem</span></a>
-</div></section>
-<section class="wrap pain"><div class="pain-grid"><div><h2>Ismerős a gond?</h2><ul><li>Sablonos oldal, amely mindenkire hasonlít.</li><li>Lassú, telefonon használhatatlan weboldal.</li><li>Több szolgáltató, és senki nem felel semmiért.</li><li>Kiszámíthatatlan költségek, rejtett tételek.</li></ul></div>
-<div class="pain-answer"><p>Nálam egy ember felel mindenért: egy terv, egy ajánlat, előre ismert költség.</p><a class="btn" href="szolgaltatasok.html#idopontfoglalas">Foglalj ingyenes egyeztetést</a></div></div></section>
-<section class="section strip-section" aria-labelledby="strip-title">
-<div class="wrap strip-head"><h2 id="strip-title">Ilyen oldalakat építek</h2><p class="muted">Mintaoldalak, amelyek megmutatják, hogyan dolgozom. Kattints, és nézd meg élőben.</p></div>
-<div class="strip" data-strip><ul class="strip-track"><li class="strip-card"><a href="projects/polar-klima/index.html" target="_blank" rel="noopener"><span class="strip-shot"><img src="assets/projects/polar-klima.jpg" alt="A PolarKlíma weboldal nyitóoldala" width="1280" height="800" loading="lazy"></span><span class="strip-name" translate="no">PolarKlíma</span></a></li><li class="strip-card"><a href="projects/thermoflow/index.html" target="_blank" rel="noopener"><span class="strip-shot"><img src="assets/projects/thermoflow.jpg" alt="A ThermoFlow weboldal nyitóoldala" width="1280" height="800" loading="lazy"></span><span class="strip-name" translate="no">ThermoFlow</span></a></li><li class="strip-card"><a href="projects/simmoso/index.html" target="_blank" rel="noopener"><span class="strip-shot"><img src="assets/projects/simmoso.jpg" alt="A SimMosó weboldal nyitóoldala" width="1280" height="800" loading="lazy"></span><span class="strip-name" translate="no">SimMosó</span></a></li><li class="strip-card"><a href="projects/polar-klima/prices.html" target="_blank" rel="noopener"><span class="strip-shot"><img src="assets/projects/polar-klima-3.jpg" alt="A PolarKlíma árak oldala" width="1280" height="800" loading="lazy"></span><span class="strip-name" translate="no">PolarKlíma · árak</span></a></li><li class="strip-card"><a href="projects/thermoflow/contact.html" target="_blank" rel="noopener"><span class="strip-shot"><img src="assets/projects/thermoflow-3.jpg" alt="A ThermoFlow kapcsolat oldala" width="1280" height="800" loading="lazy"></span><span class="strip-name" translate="no">ThermoFlow · kapcsolat</span></a></li><li class="strip-card"><a href="projects/simmoso/idopontfoglalas.html" target="_blank" rel="noopener"><span class="strip-shot"><img src="assets/projects/simmoso-3.jpg" alt="A SimMosó időpontfoglaló oldala" width="1280" height="800" loading="lazy"></span><span class="strip-name" translate="no">SimMosó · időpontfoglalás</span></a></li></ul></div>
-<div class="wrap"><p class="showcase-action"><a class="text-link" href="projektek.html">Minden projekt részletesen</a></p></div>
+
+<section class="wb-section wb-bg-light" aria-labelledby="what-title">
+<div class="wb-head"><h2 id="what-title" class="wb-display">Mit építek neked?</h2></div>
+<div class="wb-services">
+<a class="wb-service-item" href="szolgaltatasok.html#arak"><img src="assets/projects/polar-klima.jpg" alt="" width="1280" height="800" loading="lazy"><span class="wb-service-icon"><i class="fa-solid fa-globe" aria-hidden="true"></i></span><span class="wb-service-body"><span class="wb-label">Weboldal</span><h3>Nem találnak meg a Google-ben?</h3><p>Gyors, keresőbarát oldalt építek, amit megtalálnak.</p><span class="wb-link">Megnézem az árakat <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></span></a>
+<a class="wb-service-item" href="szolgaltatasok.html"><img src="assets/projects/thermoflow.jpg" alt="" width="1280" height="800" loading="lazy"><span class="wb-service-icon"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></span><span class="wb-service-body"><span class="wb-label">Webshop</span><h3>Nehéz kezelni a webshopodat?</h3><p>Termékek, kosár és fizetés egy helyen, amit könnyen kezelsz.</p><span class="wb-link">Webshopot kérek <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></span></a>
+<a class="wb-service-item" href="szolgaltatasok.html#idopontfoglalas"><img src="assets/projects/simmoso-3.jpg" alt="" width="1280" height="800" loading="lazy"><span class="wb-service-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><span class="wb-service-body"><span class="wb-label">Időpontfoglalás</span><h3>Telefonon foglalnak időpontot?</h3><p>Az ügyfeleid maguktól foglalnak, te csak a naptárat nézed.</p><span class="wb-link">Megnézem <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></span></a>
+</div>
 </section>
 
+<section class="wb-section">
+<div class="wb-callback">
+<div>
+<h2 class="wb-display">Ismerős a gond?</h2>
+<ul><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>Sablonos oldal, amely mindenkire hasonlít.</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>Lassú, telefonon használhatatlan weboldal.</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>Több szolgáltató, és senki nem felel semmiért.</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>Kiszámíthatatlan költségek, rejtett tételek.</span></li></ul>
+</div>
+<div class="wb-callback-box"><p>Nálam egy ember felel mindenért: egy terv, egy ajánlat, előre ismert költség.</p><a class="btn" href="szolgaltatasok.html#idopontfoglalas">Foglalj ingyenes egyeztetést</a></div>
+</div>
+</section>
 
+<section class="wb-section wb-bg-light" aria-labelledby="strip-title">
+<div class="wb-head"><h2 id="strip-title" class="wb-display">Ilyen oldalakat építek</h2><p class="muted">Mintaoldalak, amelyek megmutatják, hogyan dolgozom. Kattints, és nézd meg élőben.</p></div>
+<ul class="wb-portfolio" role="list" style="list-style:none;padding:0;margin:0">
+<li class="wb-portfolio-item"><a href="projects/polar-klima/index.html" target="_blank" rel="noopener"><span class="wb-portfolio-box"><img src="assets/projects/polar-klima.jpg" alt="A PolarKlíma weboldal nyitóoldala" width="1280" height="800" loading="lazy"></span><span class="wb-portfolio-btn" aria-hidden="true"><i class="fa-solid fa-plus"></i></span><span class="wb-portfolio-title"><span class="strip-name" translate="no">PolarKlíma</span></span></a></li>
+<li class="wb-portfolio-item"><a href="projects/thermoflow/index.html" target="_blank" rel="noopener"><span class="wb-portfolio-box"><img src="assets/projects/thermoflow.jpg" alt="A ThermoFlow weboldal nyitóoldala" width="1280" height="800" loading="lazy"></span><span class="wb-portfolio-btn" aria-hidden="true"><i class="fa-solid fa-plus"></i></span><span class="wb-portfolio-title"><span class="strip-name" translate="no">ThermoFlow</span></span></a></li>
+<li class="wb-portfolio-item"><a href="projects/simmoso/index.html" target="_blank" rel="noopener"><span class="wb-portfolio-box"><img src="assets/projects/simmoso.jpg" alt="A SimMosó weboldal nyitóoldala" width="1280" height="800" loading="lazy"></span><span class="wb-portfolio-btn" aria-hidden="true"><i class="fa-solid fa-plus"></i></span><span class="wb-portfolio-title"><span class="strip-name" translate="no">SimMosó</span></span></a></li>
+<li class="wb-portfolio-item"><a href="projects/polar-klima/prices.html" target="_blank" rel="noopener"><span class="wb-portfolio-box"><img src="assets/projects/polar-klima-3.jpg" alt="A PolarKlíma árak oldala" width="1280" height="800" loading="lazy"></span><span class="wb-portfolio-btn" aria-hidden="true"><i class="fa-solid fa-plus"></i></span><span class="wb-portfolio-title"><span class="strip-name" translate="no">PolarKlíma · árak</span></span></a></li>
+<li class="wb-portfolio-item"><a href="projects/thermoflow/contact.html" target="_blank" rel="noopener"><span class="wb-portfolio-box"><img src="assets/projects/thermoflow-3.jpg" alt="A ThermoFlow kapcsolat oldala" width="1280" height="800" loading="lazy"></span><span class="wb-portfolio-btn" aria-hidden="true"><i class="fa-solid fa-plus"></i></span><span class="wb-portfolio-title"><span class="strip-name" translate="no">ThermoFlow · kapcsolat</span></span></a></li>
+<li class="wb-portfolio-item"><a href="projects/simmoso/idopontfoglalas.html" target="_blank" rel="noopener"><span class="wb-portfolio-box"><img src="assets/projects/simmoso-3.jpg" alt="A SimMosó időpontfoglaló oldala" width="1280" height="800" loading="lazy"></span><span class="wb-portfolio-btn" aria-hidden="true"><i class="fa-solid fa-plus"></i></span><span class="wb-portfolio-title"><span class="strip-name" translate="no">SimMosó · időpontfoglalás</span></span></a></li>
+</ul>
+<p class="wb-center"><a class="text-link" href="projektek.html">Minden projekt részletesen</a></p>
+</section>
 
-
-<section class="wrap section process-section">
-  <div class="section-head"><h2>Így dolgozunk együtt</h2><p class="muted">Öt lépés az első beszélgetéstől a kész weboldalig.</p></div>
-  <ol class="path path-5">
+<section class="wb-section">
+<div class="wb-head"><h2 class="wb-display">Így dolgozunk együtt</h2><p class="muted">Öt lépés az első beszélgetéstől a kész weboldalig.</p></div>
+<ol class="wb-steps">
 <li><strong>Kapcsolatfelvétel</strong><span>Elmondod az elképzelésedet.</span></li>
 <li><strong>Igényfelmérés</strong><span>Pontosítjuk a funkciókat, az ütemezést és az ajánlatot.</span></li>
 <li><strong>Tervezés és fejlesztés</strong><span>Megtervezem és elkészítem az oldalt, közben egyeztetünk.</span></li>
 <li><strong>Tesztelés és finomítás</strong><span>Közösen átnézzük, és kijavítom, amit kell.</span></li>
 <li><strong>Átadás és indulás</strong><span>Átadom a kész, indulásra kész weboldalt.</span></li>
-  </ol>
-  <div class="actions"><a class="btn" href="szolgaltatasok.html#idopontfoglalas">Időpontot foglalok</a></div>
+</ol>
+<div class="wb-center"><a class="btn" href="szolgaltatasok.html#idopontfoglalas">Időpontot foglalok</a></div>
 </section>
-
-</main><footer>
-<div class="wrap footer-cols">
-  <div class="footer-col footer-brandcol">
-    <a class="footer-mini-brand" href="index.html" aria-label="ORS Digital – főoldal"><img src="assets/ors-digital-logo.png" alt="ORS Digital"></a>
+</main><footer class="wb-footer">
+<div class="wb-footer-main"><div class="wb-footer-row">
+  <div class="wb-footer-left">
+    <a class="wb-footer-brand" href="index.html" aria-label="ORS Digital – főoldal"><img src="assets/ors-digital-logo.png" alt="ORS Digital"></a>
     <p>Egyedi weboldalak és webshopok vállalkozásoknak.</p>
+    <p translate="no"><i class="fa-solid fa-user" aria-hidden="true"></i>Simonyi Örs</p>
+    <p><i class="fa-solid fa-phone-alt" aria-hidden="true"></i><a href="tel:+36206181880">06 20 618 1880</a></p>
+    <p><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:info.orsdigital@gmail.com">info.orsdigital@gmail.com</a></p>
+    <div class="wb-footer-social"><a href="https://www.instagram.com/orsbuilds.hu/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="https://www.linkedin.com/in/%C3%B6rs-simonyi-4b050a308/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a><a href="https://github.com/Ors12" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></div>
   </div>
-  <nav class="footer-col" aria-label="Oldalak">
-    <h2>Oldalak</h2>
-    <ul><li><a href="index.html">Kezdőlap</a></li><li><a href="bemutatkozunk.html">Bemutatkozunk</a></li><li><a href="miert-valassz-minket.html">Miért mi?</a></li><li><a href="projektek.html">Projektek</a></li><li><a href="szolgaltatasok.html">Szolgáltatások</a></li><li><a href="kapcsolat.html">Kapcsolat</a></li></ul>
-  </nav>
-  <nav class="footer-col" aria-label="Információk">
-    <h2>Információk</h2>
-    <ul><li><a href="szolgaltatasok.html#arak">Árak</a></li><li><a href="szolgaltatasok.html#idopontfoglalas">Időpontfoglalás</a></li><li><a href="gyik.html">Gyakori kérdések</a></li><li><a href="kapcsolat.html">Ajánlatkérés</a></li><li><a href="aszf.html">ÁSZF</a></li><li><a href="adatkezelesi-tajekoztato.html">Adatkezelési tájékoztató</a></li><li><a href="adatkezelesi-tajekoztato.html#sutik">Sütik</a></li></ul>
-  </nav>
-  <div class="footer-col">
-    <h2>Elérhetőségek</h2>
-    <p class="footer-person" translate="no">Simonyi Örs</p>
-    <ul class="footer-contact"><li><a href="tel:+36206181880">06 20 618 1880</a></li><li><a href="mailto:info.orsdigital@gmail.com">info.orsdigital@gmail.com</a></li></ul>
-    <div class="footer-social"><a href="https://www.instagram.com/orsbuilds.hu/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/in/%C3%B6rs-simonyi-4b050a308/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 9h3.7v11H4.5zM6.3 3.5a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2zM10.2 9h3.5v1.5h.1c.5-.9 1.7-1.8 3.5-1.8 3.7 0 4.4 2.4 4.4 5.6V20h-3.7v-5c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.6V20h-3.7z"/></svg></a><a href="https://github.com/Ors12" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.600 9.600 0 0 1 5 0c2-1.3 2.8-1 2.8-1 .6 1.4.2 2.4.1 2.7.7.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.900v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a></div>
+  <div class="wb-footer-right">
+    <nav aria-label="Oldalak">
+      <h2>Oldalak</h2>
+      <ul><li><a href="index.html"><i class="fa-solid fa-angle-right" aria-hidden="true"></i>Kezdőlap</a></li><li><a href="bemutatkozunk.html"><i class="fa-solid fa-angle-right" aria-hidden="true"></i>Bemutatkozunk</a></li><li><a href="miert-valassz-minket.html"><i class="fa-solid fa-angle-right" aria-hidden="true"></i>Miért mi?</a></li><li><a href="projektek.html"><i class="fa-solid fa-angle-right" aria-hidden="true"></i>Projektek</a></li><li><a href="szolgaltatasok.html"><i class="fa-solid fa-angle-right" aria-hidden="true"></i>Szolgáltatások</a></li><li><a href="kapcsolat.html"><i class="fa-solid fa-angle-right" aria-hidden="true"></i>Kapcsolat</a></li></ul>
+    </nav>
+    <nav aria-label="Információk">
+      <h2>Információk</h2>
+      <ul><li><a href="szolgaltatasok.html#arak"><i class="fa-solid fa-angle-right" aria-hidden="true"></i>Árak</a></li><li><a href="szolgaltatasok.html#idopontfoglalas"><i class="fa-solid fa-angle-right" aria-hidden="true"></i>Időpontfoglalás</a></li><li><a href="gyik.html"><i class="fa-solid fa-angle-right" aria-hidden="true"></i>Gyakori kérdések</a></li><li><a href="kapcsolat.html"><i class="fa-solid fa-angle-right" aria-hidden="true"></i>Ajánlatkérés</a></li><li><a href="aszf.html"><i class="fa-solid fa-angle-right" aria-hidden="true"></i>ÁSZF</a></li><li><a href="adatkezelesi-tajekoztato.html"><i class="fa-solid fa-angle-right" aria-hidden="true"></i>Adatkezelési tájékoztató</a></li><li><a href="adatkezelesi-tajekoztato.html#sutik"><i class="fa-solid fa-angle-right" aria-hidden="true"></i>Sütik</a></li></ul>
+    </nav>
   </div>
-</div><div class="wrap foot"><span>© <span id="year"></span> ORS Digital – Simonyi Örs</span></div></footer>
-<script src="script.js"></script><script src="consent.js"></script><script src="i18n-data.js"></script><script src="lang.js"></script></body></html>
+</div></div>
+<div class="wb-footer-bottom">
+  <div class="wb-copy"><p>© <span id="year"></span> ORS Digital – Simonyi Örs</p></div>
+  <div class="wb-footer-credit" translate="no"><p>Designed by <a href="https://htmlcodex.com" target="_blank" rel="noopener">HTML Codex</a></p></div>
+</div>
+</footer>
+<a href="#" class="wb-back-to-top" aria-label="Vissza a tetejére"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+
+<script src="script.js"></script><script src="webuild.js"></script><script src="consent.js"></script><script src="i18n-data.js"></script><script src="lang.js"></script></body></html>

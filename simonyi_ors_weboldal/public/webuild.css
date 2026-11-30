@@ -1,0 +1,403 @@
+/* ORS Digital – WEBUILD megjelenés
+   A WEBUILD sablon (HTML Codex, ThemeWagon) kinézete az ORS Digital tartalmával.
+   A style.css után töltődik be, és felülírja a régi színeket, betűket, formákat.
+   Betűk: Roboto (cím) + Open Sans (szöveg), helyben, a vendor/webuild/fonts mappából. */
+
+@font-face { font-family: "Roboto"; src: url("vendor/webuild/fonts/roboto-var.woff") format("woff"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Open Sans"; src: url("vendor/webuild/fonts/opensans-var.woff") format("woff"); font-weight: 300 800; font-style: normal; font-display: swap; }
+
+:root {
+  --primary: #FD5D14;
+  --primary-hover: #fd7537;
+  --secondary: #FDBE33;
+  --light: #F4F6F8;
+  --dark: #040F28;
+  --body: #777;
+
+  /* a régi változók a WEBUILD színeire állítva */
+  --ground: #FFFFFF;
+  --panel: #F4F6F8;
+  --ink: #040F28;
+  --muted: #777;
+  --rule: #dee2e6;
+  --brand: #FD5D14;
+  --brand-dark: #e14c08;
+  --band: #040F28;
+  --band-ink: #F4F6F8;
+  --mark: #FD5D14;
+  --max: 1320px;
+  --serif: "Roboto", "Segoe UI", Arial, sans-serif;
+  --sans: "Open Sans", "Segoe UI", Arial, sans-serif;
+  --wb-pad: 3rem;
+}
+@media (max-width: 575.98px) { :root { --wb-pad: 1.25rem; } }
+
+html[data-theme="dark"] {
+  --ground: #071431; --panel: #0b1a3d; --ink: #F4F6F8; --muted: #a9b1c2; --rule: #1d2c52;
+  --brand: #FD5D14; --brand-dark: #fd7537; --band: #020a1c; --band-ink: #F4F6F8; --body: #a9b1c2; --light: #0b1a3d;
+}
+
+/* ---------- Alap ---------- */
+body { background: var(--ground); color: var(--body); font: 400 1rem/1.5 var(--sans); }
+body::before { display: none !important; }
+a { color: var(--primary); text-decoration: none; }
+a:hover { color: var(--primary-hover); }
+h1, h2, h3, h4, h5, h6 { font-family: var(--serif); color: var(--ink); font-weight: 700; line-height: 1.2; letter-spacing: 0; }
+main h1 { text-transform: uppercase; }
+main h2 { text-transform: uppercase; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 0; }
+.wrap { width: auto; max-width: none; margin-inline: 0; padding-inline: var(--wb-pad); }
+.skip-link { background: var(--primary); color: #fff; border-radius: 0; }
+.muted, .note { color: var(--body); }
+::selection { background: var(--primary); color: #fff; }
+
+.text-primary { color: var(--primary) !important; }
+.bg-dark-radial { background-image: repeating-radial-gradient(rgba(0,0,0,.3), rgba(0,0,0,.3) 1px, transparent 1px, transparent 100%); background-size: 3px 3px; }
+.bg-light-radial { background-image: repeating-radial-gradient(rgba(255,255,255,.2), rgba(255,255,255,.2) 1px, transparent 1px, transparent 100%); background-size: 3px 3px; }
+
+/* ---------- Gombok (WEBUILD) ---------- */
+.btn, .career-btn, button.btn, .wb-btn {
+  position: relative; display: inline-block; background: var(--primary); color: #fff !important;
+  border: 1px solid var(--primary); border-radius: 0; font: 600 1rem/1.5 var(--sans);
+  text-transform: uppercase; padding: 1rem 3rem; text-decoration: none; cursor: pointer; transition: .5s;
+}
+.btn::after, .wb-btn::after { position: absolute; content: ""; width: 0; height: 5px; bottom: -1px; left: 50%; background: var(--dark); transition: .5s; }
+.btn:hover::after, .wb-btn:hover::after { width: 50%; left: 25%; }
+.btn:hover, .wb-btn:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #fff; }
+.btn.secondary, .wb-btn.wb-btn-outline { background: transparent; color: var(--primary) !important; border-color: var(--primary); }
+.btn.secondary::after, .wb-btn.wb-btn-outline::after { background: var(--primary); }
+.btn.secondary:hover, .wb-btn.wb-btn-outline:hover { background: var(--primary); color: #fff !important; }
+.wb-btn-light { background: #fff; border-color: #fff; color: var(--dark) !important; }
+.wb-btn-light::after { background: var(--primary); }
+.wb-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-transform: uppercase; color: var(--primary); position: relative; padding: 6px 0; }
+.wb-link i { transition: transform .3s; }
+.wb-link:hover i { transform: translateX(4px); }
+.text-link { color: var(--primary); font-weight: 700; text-transform: uppercase; }
+.actions { gap: 14px; }
+
+/* ---------- Felső elérhetőségi sáv ---------- */
+.wb-topinfo { background: #fff; padding-inline: var(--wb-pad); }
+html[data-theme="dark"] .wb-topinfo { background: var(--ground); }
+.wb-topinfo-row { display: grid; grid-template-columns: repeat(3, 1fr); }
+.wb-topinfo-item { display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 1rem 0; }
+.wb-topinfo-item + .wb-topinfo-item { border-left: 1px solid var(--rule); }
+.wb-topinfo-item > i { font-size: 2.5rem; color: var(--primary); width: 2.8rem; text-align: center; }
+.wb-topinfo-item h6 { margin: 0 0 .25rem; font: 700 1rem/1.2 var(--serif); text-transform: uppercase; color: var(--ink); }
+.wb-topinfo-item span, .wb-topinfo-item a { color: var(--body); }
+.wb-topinfo-item a:hover { color: var(--primary); }
+@media (max-width: 991.98px) { .wb-topinfo { display: none; } }
+
+/* ---------- Navigáció ---------- */
+.topbar.wb-navbar { position: sticky; top: 0; z-index: 1020; background-color: var(--dark); background-image: repeating-radial-gradient(rgba(255,255,255,.2), rgba(255,255,255,.2) 1px, transparent 1px, transparent 100%); background-size: 3px 3px; box-shadow: 0 .125rem .25rem rgba(0,0,0,.075); padding-left: var(--wb-pad); }
+html[data-theme="dark"] .topbar.wb-navbar { background-image: repeating-radial-gradient(rgba(255,255,255,.12), rgba(255,255,255,.12) 1px, transparent 1px, transparent 100%); }
+.wb-navbar .nav { display: flex; align-items: stretch; gap: 0; min-height: 0; padding: 0 !important; width: auto; margin: 0; }
+.wb-navbar .brand-image { display: flex; align-items: center; padding: 10px 0; margin-right: 1rem; order: 0; }
+.wb-navbar .brand-image img { height: 70px; width: auto; }
+.wb-navbar .links { order: 1; display: flex; align-items: stretch; gap: 0; margin-left: auto; }
+.wb-navbar .links > a, .wb-navbar .nav-dropdown-toggle {
+  display: flex; align-items: center; position: relative; padding: 35px 15px; font: 500 18px/1.2 var(--sans);
+  text-transform: uppercase; color: var(--light); border: 0; border-radius: 0; background: none; transition: .5s;
+}
+html[data-theme="dark"] .wb-navbar .links > a, html[data-theme="dark"] .wb-navbar .nav-dropdown-toggle { color: #F4F6F8; }
+.wb-navbar .links > a:hover, .wb-navbar .links > a.active, .wb-navbar .nav-dropdown-toggle:hover,
+.wb-navbar .nav-dropdown.open .nav-dropdown-toggle, .wb-navbar .nav-dropdown:has(a.active) .nav-dropdown-toggle { color: var(--primary); border: 0; }
+.wb-navbar .nav-dropdown { display: flex; position: relative; }
+.wb-navbar .nav-dropdown-toggle span { margin-left: 6px; font-size: .9em; }
+.wb-navbar .nav-dropdown-menu { top: 100%; left: 0; min-width: 12rem; padding: .5rem 0; background: #fff; border: 1px solid rgba(0,0,0,.15); border-radius: 0; box-shadow: 0 .5rem 1rem rgba(0,0,0,.15); }
+.wb-navbar .nav-dropdown-menu a { padding: .4rem 1rem; color: #212529; border-radius: 0; font: 400 1rem/1.5 var(--sans); }
+.wb-navbar .nav-dropdown-menu a:hover, .wb-navbar .nav-dropdown-menu a.active { background: #e9ecef; color: #1e2125; font-weight: 400; }
+.wb-navbar .theme-toggle, .wb-navbar .lang-switch { position: relative; top: auto; right: auto; transform: none; align-self: center; margin-left: 12px; }
+.wb-navbar .theme-toggle { order: 2; color: var(--primary); border-radius: 0; border-color: rgba(244,246,248,.3); }
+.wb-navbar .lang-switch { order: 3; }
+.wb-navbar .lang-toggle { border-radius: 0; border-color: rgba(244,246,248,.3); }
+.wb-navbar .lang-globe { stroke: var(--primary); }
+.lang-menu { border-radius: 0; }
+.lang-menu button { border-radius: 0; }
+.lang-menu button[aria-pressed="true"] { background: #ffe7dc; }
+.lang-menu button[aria-pressed="true"] .lang-code { background: var(--primary); color: #fff; }
+.lang-code { border-radius: 0; background: var(--dark); }
+.wb-nav-cta { order: 4; display: flex; align-items: center; gap: 8px; margin-left: 1rem; padding: 0 3rem; background: var(--primary); color: #fff !important; font: 500 18px/1.2 var(--sans); text-transform: uppercase; position: relative; transition: .5s; white-space: nowrap; }
+.wb-nav-cta::after { position: absolute; content: ""; width: 0; height: 5px; bottom: 0; left: 50%; background: var(--dark); transition: .5s; }
+.wb-nav-cta:hover::after { width: 50%; left: 25%; }
+.wb-navbar .menu { order: 5; align-self: center; border-radius: 0; color: var(--light); border-color: rgba(244,246,248,.3); font-family: var(--sans); }
+@media (max-width: 1400px) { .wb-navbar .nav { padding-right: 0 !important; } .wb-navbar .links > a, .wb-navbar .nav-dropdown-toggle { padding-inline: 11px; font-size: 16px; } .wb-nav-cta { padding: 0 1.75rem; font-size: 16px; } }
+@media (max-width: 1199.98px) { .wb-nav-cta { display: none; } }
+@media (max-width: 991.98px) {
+  .topbar.wb-navbar { padding-right: var(--wb-pad); }
+  .wb-navbar .nav { flex-wrap: wrap; align-items: center; padding-block: 0 !important; }
+  .wb-navbar .brand-image img { height: 56px; }
+  .wb-navbar .menu { display: block; order: 5; margin-left: 12px; }
+  .wb-navbar .theme-toggle { margin-left: auto; }
+  .wb-navbar .links { display: none; order: 6; width: 100%; flex-direction: column; align-items: stretch; margin: 0; padding: 0 0 1rem; }
+  .wb-navbar .links.open { display: flex; }
+  .wb-navbar .links > a, .wb-navbar .nav-dropdown-toggle { padding: 10px 0; }
+  .wb-navbar .nav-dropdown { flex-direction: column; }
+  .wb-navbar .nav-dropdown-menu { position: static; background: transparent; border: 0; box-shadow: none; border-left: 2px solid var(--primary); margin: 0 0 6px 4px; padding: 0 0 0 12px; }
+  .wb-navbar .nav-dropdown-menu a { color: var(--light); padding: 8px 0; }
+  .wb-navbar .nav-dropdown-menu a:hover, .wb-navbar .nav-dropdown-menu a.active { background: none; color: var(--primary); }
+}
+
+/* ---------- Belső oldalak fejléce (page-header) ---------- */
+.wb-page-header { height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-inline: var(--wb-pad);
+  background: linear-gradient(rgba(4,15,40,.7), rgba(4,15,40,.7)), url("assets/webuild/page-header.jpg") center center / cover no-repeat; }
+.wb-page-header .wb-page-title { margin: 0; font: 700 calc(1.525rem + 3.3vw)/1.2 var(--serif); text-transform: uppercase; color: #fff; }
+@media (min-width: 1200px) { .wb-page-header .wb-page-title { font-size: 4rem; } }
+.wb-page-header .wb-crumbs { display: flex; gap: 0; margin-top: .5rem; font-size: 1.1rem; text-transform: uppercase; }
+.wb-page-header .wb-crumbs a { color: #fff; }
+.wb-page-header .wb-crumbs a:hover { color: var(--primary); }
+.wb-page-header .wb-crumbs i { color: var(--primary); margin: 0 1rem; align-self: center; font-size: .9rem; }
+.wb-page-header .wb-crumbs span { color: #fff; }
+
+/* ---------- Lábléc (WEBUILD) ---------- */
+footer.wb-footer { background: none; color: rgba(255,255,255,.5); margin-top: auto; background-image: none !important; }
+.wb-footer-main { position: relative; background-color: var(--dark); background-image: repeating-radial-gradient(rgba(255,255,255,.2), rgba(255,255,255,.2) 1px, transparent 1px, transparent 100%); background-size: 3px 3px; padding: 90px var(--wb-pad); }
+.wb-footer-row { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 0; }
+.wb-footer-left { padding-right: 3rem; }
+.wb-footer-right { padding-left: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-content: start; }
+@media (min-width: 992px) { .wb-footer-main::after { position: absolute; content: ""; width: 1px; height: 100%; top: 0; left: 50%; background: var(--primary); } }
+@media (max-width: 991.98px) { .wb-footer-row { grid-template-columns: 1fr; } .wb-footer-left, .wb-footer-right { padding: 0; } }
+@media (max-width: 575.98px) { .wb-footer-right { grid-template-columns: 1fr; } }
+.wb-footer-brand { display: inline-block; margin-bottom: 1rem; }
+.wb-footer-brand img { height: 110px; width: auto; }
+.wb-footer p { margin: 0 0 1rem; }
+.wb-footer p i { margin-right: .5rem; width: 1.1em; text-align: center; }
+.wb-footer a { color: rgba(255,255,255,.5); }
+.wb-footer a:hover { color: var(--primary); }
+.wb-footer h2 { color: #fff; font: 700 calc(1.275rem + .3vw)/1.2 var(--serif); text-transform: uppercase; margin: 0 0 1.5rem; }
+@media (min-width: 1200px) { .wb-footer h2 { font-size: 1.5rem; } }
+.wb-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+.wb-footer ul a i { margin-right: .5rem; }
+.wb-footer-social { display: flex; gap: .5rem; margin-top: 1.5rem; }
+.wb-footer-social a { display: grid; place-items: center; width: 46px; height: 46px; background: var(--primary); color: #fff; font-size: 1.15rem; position: relative; transition: .5s; }
+.wb-footer-social a::after { position: absolute; content: ""; width: 0; height: 5px; bottom: -1px; left: 50%; background: var(--dark); transition: .5s; }
+.wb-footer-social a:hover { background: var(--primary-hover); color: #fff; }
+.wb-footer-social a:hover::after { width: 50%; left: 25%; }
+.wb-footer-bottom { display: flex; justify-content: space-between; background-color: var(--dark); background-image: repeating-radial-gradient(rgba(255,255,255,.2), rgba(255,255,255,.2) 1px, transparent 1px, transparent 100%); background-size: 3px 3px; border-top: 1px solid var(--primary); color: #fff; }
+.wb-footer-bottom > div { padding: 1.5rem var(--wb-pad); }
+.wb-footer-bottom p { margin: 0; }
+.wb-footer-bottom .wb-copy a { color: var(--primary); }
+.wb-footer-credit { position: relative; background: var(--primary); text-align: right; color: var(--dark); }
+.wb-footer-credit a { color: var(--dark) !important; }
+.wb-footer-credit::before { position: absolute; content: ""; width: 80px; height: 100%; top: 0; left: -40px; background: var(--primary); transform: skew(40deg); }
+.wb-footer-credit p { position: relative; }
+@media (max-width: 767.98px) { .wb-footer-bottom { flex-direction: column; text-align: center; } .wb-footer-credit { text-align: center; } .wb-footer-credit::before { display: none; } }
+
+.wb-back-to-top { position: fixed; display: grid; place-items: center; left: 50%; bottom: 0; margin-left: -23px; width: 46px; height: 46px; background: var(--primary); color: #fff; z-index: 99; opacity: 0; visibility: hidden; transition: .5s; font-size: 1.2rem; }
+.wb-back-to-top.show { opacity: 1; visibility: visible; }
+.wb-back-to-top:hover { color: #fff; background: var(--primary-hover); }
+
+/* ---------- Szakaszok (WEBUILD) ---------- */
+.wb-section { padding: 90px var(--wb-pad); }
+.wb-bg-light { background: var(--light); }
+.wb-head { text-align: center; max-width: 640px; margin: 0 auto 3rem; }
+.wb-display { font: 700 calc(1.425rem + 2.1vw)/1.2 var(--serif); text-transform: uppercase; color: var(--ink); margin: 0 0 1.5rem; }
+@media (min-width: 1200px) { .wb-display { font-size: 3rem; } }
+.wb-head p { margin: 0; }
+.wb-kicker { display: inline-block; color: var(--primary); font: 700 1rem/1.2 var(--serif); text-transform: uppercase; letter-spacing: .04em; margin-bottom: .75rem; }
+
+/* Hero karusszel */
+.wb-hero { position: relative; overflow: hidden; background: var(--dark); }
+.wb-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility .6s; }
+.wb-slide.active { position: relative; opacity: 1; visibility: visible; }
+.wb-slide > img { width: 100%; height: clamp(520px, 78vh, 820px); object-fit: cover; display: block; }
+.wb-caption { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: rgba(4,15,40,.7); z-index: 1; padding: 1rem; }
+.wb-caption-inner { max-width: 900px; padding: 1rem; }
+.wb-caption .wb-caption-icon { font-size: 4rem; color: var(--primary); margin-bottom: 1.5rem; }
+.wb-caption h1, .wb-caption .wb-caption-title { color: #fff; text-transform: uppercase; font: 700 calc(1.575rem + 3.9vw)/1.2 var(--serif); margin: 0 auto 1.5rem; max-width: none; }
+@media (min-width: 1200px) { .wb-caption h1, .wb-caption .wb-caption-title { font-size: 4.5rem; } }
+.wb-caption .hero-hello { color: #fff; font: 600 1.25rem/1.4 var(--serif); text-transform: uppercase; margin: 0 0 1rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .4em; align-items: baseline; }
+
+
+.wb-caption .wb-caption-text { color: rgba(255,255,255,.8); font-size: 1.15rem; max-width: 700px; margin: 0 auto 1.5rem; }
+.wb-caption .actions { justify-content: center; display: flex; flex-wrap: wrap; }
+.wb-caption .btn.secondary { color: #fff !important; border-color: #fff; }
+.wb-caption .btn.secondary::after { background: var(--primary); }
+.wb-caption .btn.secondary:hover { background: #fff; color: var(--dark) !important; }
+.wb-ctrl { position: absolute; top: 0; bottom: 0; z-index: 2; width: 15%; display: flex; align-items: center; justify-content: center; background: none; border: 0; color: #fff; opacity: .5; cursor: pointer; font-size: 2rem; transition: opacity .15s; }
+.wb-ctrl:hover, .wb-ctrl:focus-visible { opacity: .9; }
+.wb-ctrl.prev { left: 0; } .wb-ctrl.next { right: 0; }
+@media (max-width: 576px) { .wb-caption h1, .wb-caption .wb-caption-title { font-size: 30px; font-weight: 600; } .wb-caption .hero-hello { font-size: 1rem; } .wb-caption .wb-caption-icon { display: none; } .wb-ctrl { width: 10%; font-size: 1.4rem; } }
+
+/* Rólam / bemutatkozó blokk */
+.wb-about { display: grid; grid-template-columns: 7fr 5fr; gap: 3rem; }
+.wb-about .lead { font: 600 1.25rem/1.45 var(--serif); color: var(--body); text-transform: none; margin-bottom: 1.5rem; max-width: none; }
+.wb-checks { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3rem; }
+.wb-checks li { display: flex; gap: 1rem; }
+.wb-checks li > i { color: var(--primary); margin-top: .3rem; }
+.wb-checks strong { display: block; color: var(--ink); font-weight: 700; }
+.wb-about-media { position: relative; min-height: 400px; padding-bottom: 3rem; }
+.wb-about-media .wb-about-bg { position: relative; height: 100%; margin-left: 3rem; }
+.wb-about-media img { position: absolute; width: 100%; height: 100%; object-fit: cover; margin-top: 3rem; margin-left: -3rem; }
+@media (max-width: 991.98px) { .wb-about { grid-template-columns: 1fr; } }
+@media (max-width: 575.98px) { .wb-checks { grid-template-columns: 1fr; } }
+
+/* Futó sáv és tények */
+.wb-section-ticker.ticker { background: var(--primary); border: 0; padding-block: 1.1rem; }
+.wb-section-ticker .ticker-track span { color: #fff; font: 700 1.15rem/1 var(--serif); text-transform: uppercase; letter-spacing: .04em; }
+.wb-section-ticker .ticker-track span::after { background: var(--dark) !important; color: var(--dark); }
+.wb-facts { background-color: var(--dark); background-image: repeating-radial-gradient(rgba(255,255,255,.2), rgba(255,255,255,.2) 1px, transparent 1px, transparent 100%); background-size: 3px 3px; padding: 0 var(--wb-pad); }
+.wb-facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.wb-facts-grid > div { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 2.5rem 1rem; }
+.wb-facts-grid > div + div { border-left: 1px solid rgba(255,255,255,.12); }
+.wb-facts-grid strong { color: var(--primary); font: 700 2.25rem/1.1 var(--serif); text-transform: uppercase; margin-bottom: .5rem; }
+.wb-facts-grid span { color: rgba(255,255,255,.6); }
+@media (max-width: 767.98px) { .wb-facts-grid { grid-template-columns: 1fr 1fr; } .wb-facts-grid > div:nth-child(3) { border-left: 0; } .wb-facts-grid > div:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.12); } }
+
+/* Szolgáltatás-kártyák */
+.wb-services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+@media (max-width: 991.98px) { .wb-services { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 767.98px) { .wb-services { grid-template-columns: 1fr; } }
+.wb-service-item { background: #fff; display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--body); text-decoration: none; }
+html[data-theme="dark"] .wb-service-item { background: var(--ground); }
+.wb-service-item:hover { color: var(--body); }
+.wb-service-item > img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; }
+.wb-service-icon { margin-top: -50px; width: 100px; height: 100px; display: flex; align-items: center; justify-content: center; border-radius: 100px; background: #fff; position: relative; }
+html[data-theme="dark"] .wb-service-icon { background: var(--ground); }
+.wb-service-icon i { font-size: 3em; color: var(--primary); transition: .2s; }
+.wb-service-item:hover .wb-service-icon i { font-size: 60px; }
+.wb-service-body { padding: 0 1.5rem 1.5rem; }
+.wb-service-body .wb-label { display: block; color: var(--primary); font: 700 .95rem/1.2 var(--serif); text-transform: uppercase; letter-spacing: .06em; margin: .5rem 0 .75rem; }
+.wb-service-body h3 { font: 700 calc(1.275rem + .3vw)/1.2 var(--serif); text-transform: uppercase; margin: 0 0 1rem; }
+@media (min-width: 1200px) { .wb-service-body h3 { font-size: 1.5rem; } }
+.wb-service-body p { margin-bottom: 1rem; }
+
+/* "Ismerős a gond?" – visszahívás elrendezés */
+.wb-callback { display: grid; grid-template-columns: 4fr 8fr; gap: 3rem; }
+.wb-callback ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .9rem; }
+.wb-callback li { display: flex; gap: 1rem; font-weight: 600; color: var(--ink); }
+.wb-callback li i { color: var(--primary); margin-top: .25rem; }
+.wb-callback-box { background: var(--light); padding: 3rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.5rem; height: 100%; border-left: 5px solid var(--primary); }
+.wb-callback-box p { font: 700 calc(1.3rem + .6vw)/1.35 var(--serif); color: var(--ink); text-transform: uppercase; margin: 0; }
+@media (min-width: 1200px) { .wb-callback-box p { font-size: 1.75rem; } }
+@media (max-width: 991.98px) { .wb-callback { grid-template-columns: 1fr; } .wb-callback-box { padding: 2rem; } }
+
+/* Portfólió */
+.wb-portfolio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+@media (max-width: 1199.98px) { .wb-portfolio { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 767.98px) { .wb-portfolio { grid-template-columns: 1fr; } }
+.wb-portfolio-item { margin-bottom: 60px; }
+.wb-portfolio-item > a { display: block; position: relative; color: var(--body); }
+.wb-portfolio-box { position: relative; }
+.wb-portfolio-box img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; }
+.wb-portfolio-box::before, .wb-portfolio-box::after { position: absolute; content: ""; width: 0; height: 100%; top: 0; transition: .5s; z-index: 1; background: rgba(4,15,40,.7); }
+.wb-portfolio-box::before { left: 0; } .wb-portfolio-box::after { right: 0; }
+.wb-portfolio-item:hover .wb-portfolio-box::before, .wb-portfolio-item:hover .wb-portfolio-box::after { width: 50%; }
+.wb-portfolio-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -80%); font-size: 70px; line-height: 0; color: #fff; z-index: 2; opacity: 0; transition: .1s; transition-delay: .3s; }
+.wb-portfolio-item:hover .wb-portfolio-btn { opacity: 1; }
+.wb-portfolio-title { position: absolute; display: flex; flex-direction: column; justify-content: center; height: 120px; padding: 0 30px; right: 30px; left: 30px; bottom: -60px; background: #fff; z-index: 3; box-shadow: 0 .125rem .25rem rgba(0,0,0,.075); }
+html[data-theme="dark"] .wb-portfolio-title { background: var(--panel); }
+.wb-portfolio-title .strip-name { font: 700 calc(1.275rem + .3vw)/1.2 var(--serif); color: var(--ink); text-transform: uppercase; }
+@media (min-width: 1200px) { .wb-portfolio-title .strip-name { font-size: 1.5rem; } }
+.wb-portfolio-title small { color: var(--body); margin-top: .35rem; }
+.wb-portfolio-title small i { color: var(--primary); margin-right: .5rem; }
+.wb-center { text-align: center; }
+
+/* Munkafolyamat */
+.wb-steps { list-style: none; padding: 0; margin: 0 0 3rem; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; counter-reset: wbstep; }
+.wb-steps li { background: var(--light); padding: 0 1.5rem 1.75rem; display: flex; flex-direction: column; counter-increment: wbstep; }
+.wb-steps li::before { content: counter(wbstep, decimal-leading-zero); align-self: flex-start; display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 1.25rem; background: var(--primary); color: #fff; font: 700 1.5rem/1 var(--serif); }
+.wb-steps strong { font: 700 1.25rem/1.2 var(--serif); color: var(--ink); text-transform: uppercase; margin-bottom: .6rem; }
+@media (max-width: 1199.98px) { .wb-steps { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 767.98px) { .wb-steps { grid-template-columns: 1fr; } }
+
+/* ---------- Belső oldalak: a meglévő elemek WEBUILD-stílusban ---------- */
+main > section.wrap, main > .wrap { padding-inline: var(--wb-pad); }
+.page-head h1, .ab-hero h1, .gyik-hero h1, .why-hero h1, .contact-hero h1, .legal-page h1 { font-size: calc(1.425rem + 2.1vw); max-width: 26ch; }
+@media (min-width: 1200px) { .page-head h1, .ab-hero h1, .gyik-hero h1, .why-hero h1, .contact-hero h1, .legal-page h1 { font-size: 3rem; } }
+main h2 { font-size: calc(1.325rem + .9vw); }
+@media (min-width: 1200px) { main h2 { font-size: 2rem; } }
+main h3 { font-family: var(--serif); text-transform: uppercase; color: var(--ink); }
+.lead { color: var(--body); }
+.facts { background-color: var(--dark) !important; background-image: repeating-radial-gradient(rgba(255,255,255,.2), rgba(255,255,255,.2) 1px, transparent 1px, transparent 100%) !important; background-size: 3px 3px !important; border: 0 !important; }
+.facts strong { color: var(--primary) !important; font-family: var(--serif) !important; text-transform: uppercase; }
+.facts span { color: rgba(255,255,255,.65) !important; }
+.facts-grid > div { border-color: rgba(255,255,255,.12) !important; background: transparent !important; }
+
+/* kártyák, dobozok: szögletes, világos szürke WEBUILD-dobozok */
+.benefit, .tier, .service, .contact-card, .contact-form-wrap, .gyik-item, .gyik-list details, .admin-card, .booking-section form, .booking-form, .table-wrap, .legal-body, .ab-steps li, .ab-punch, .why-basics li, .pain, .what-card, .cs-build, .flip, .flip-inner, .flip-front, .flip-back, .pshow-stage, .pshow-frame, .contact-checklist, .form-heading, .booking-step, .lang-notice, .cookie-bar {
+  border-radius: 0 !important;
+}
+.benefit, .tier, .contact-card, .contact-form-wrap, .admin-card { background: var(--light) !important; border: 0 !important; box-shadow: none !important; }
+html[data-theme="dark"] .benefit, html[data-theme="dark"] .tier, html[data-theme="dark"] .contact-card, html[data-theme="dark"] .contact-form-wrap, html[data-theme="dark"] .admin-card { background: var(--panel) !important; }
+.tier.tier-main, .benefit.benefit-main { background: var(--dark) !important; background-image: repeating-radial-gradient(rgba(255,255,255,.2), rgba(255,255,255,.2) 1px, transparent 1px, transparent 100%) !important; background-size: 3px 3px !important; color: rgba(255,255,255,.75) !important; border-top: 5px solid var(--primary) !important; }
+.tier.tier-main h2, .tier.tier-main h3, .tier.tier-main strong, .benefit.benefit-main h2, .benefit.benefit-main h3, .benefit.benefit-main strong { color: #fff !important; }
+.tier { border-top: 5px solid var(--primary) !important; }
+.gyik-list details { background: var(--light); border: 0 !important; margin-bottom: 1rem; }
+.gyik-list summary { font-family: var(--serif); font-weight: 700; color: var(--ink); text-transform: uppercase; }
+.gyik-list details[open] summary { color: var(--primary); }
+input, select, textarea { border-radius: 0 !important; font-family: var(--sans); }
+.field input, .field select, .field textarea { border: 0 !important; background: #fff; min-height: 55px; padding-inline: 1rem; }
+html[data-theme="dark"] .field input, html[data-theme="dark"] .field select, html[data-theme="dark"] .field textarea { background: var(--ground); color: var(--ink); }
+.field textarea { padding-block: .9rem; }
+.field label { color: var(--ink); font-weight: 600; }
+.booking-section { background: var(--light); }
+.booking-section .field input, .booking-section .field select, .booking-section .field textarea { background: #fff; }
+.table-wrap table { border-collapse: collapse; }
+.table-wrap th { background: var(--dark) !important; color: #fff !important; font-family: var(--serif); text-transform: uppercase; }
+.legal-body { border: 0 !important; }
+.legal-body h2 { font-size: 1.4rem; border-left: 5px solid var(--primary); padding-left: .9rem; }
+.why-cta { background: var(--dark) !important; background-image: repeating-radial-gradient(rgba(255,255,255,.2), rgba(255,255,255,.2) 1px, transparent 1px, transparent 100%) !important; background-size: 3px 3px !important; border-radius: 0 !important; color: rgba(255,255,255,.7); }
+.why-cta h2, .why-cta h3 { color: #fff !important; }
+.pshow-stage { background: var(--dark) !important; background-image: repeating-radial-gradient(rgba(255,255,255,.2), rgba(255,255,255,.2) 1px, transparent 1px, transparent 100%) !important; background-size: 3px 3px !important; }
+.pshow-tab { border-radius: 0 !important; text-transform: uppercase; font-family: var(--serif); }
+.pshow-tab[aria-selected="true"] { background: var(--primary) !important; color: #fff !important; border-color: var(--primary) !important; }
+.social-links a { border-radius: 0 !important; }
+.cookie-bar { background: var(--dark) !important; color: #fff; border-top: 3px solid var(--primary); }
+.cookie-bar button, .cookie-accept { border-radius: 0 !important; background: var(--primary) !important; border-color: var(--primary) !important; color: #fff !important; }
+
+/* ---------- Javítások a régi style.css felülírásához ---------- */
+body > header.topbar.wb-navbar { border-bottom: 0; }
+img[width][height] { height: auto; }
+.wb-about-media img { height: 100%; }
+.wb-caption .hello-wave, .wb-caption .rotor { border: 0; box-shadow: none; border-radius: 0; padding: 4px 12px; }
+.wb-caption .hello-wave { background: var(--primary); color: #fff; }
+html[data-theme="dark"] .wb-caption .hello-wave { background: var(--primary); color: #fff; }
+.wb-caption .rotor { background: #fff; color: var(--dark); }
+.wb-caption .hello-lead { color: #fff; }
+
+/* A régi "neo-brutál" réteg semlegesítése (keretek, árnyékok, lekerekítés) */
+:root { --nb-line: transparent; --nb-card: #F4F6F8; --nb-pop: 0 0 0 transparent; --nb-pop-lg: 0 0 0 transparent; --nb-r: 0px; }
+html[data-theme="dark"] { --nb-line: transparent; --nb-card: #0b1a3d; --nb-pop: 0 0 0 transparent; --nb-pop-lg: 0 0 0 transparent; --nb-r: 0px; }
+h1, h2, h3, h4, h5, h6 { font-weight: 700 !important; letter-spacing: 0; line-height: 1.2; }
+a { color: var(--primary); font-weight: inherit; text-decoration: none; }
+a:hover { background: none; color: var(--primary-hover); }
+html[data-theme="dark"] a { color: var(--primary); }
+main p a, main li a { text-decoration: underline; text-decoration-color: rgba(253,93,20,.4); text-underline-offset: 3px; }
+.btn, .career-btn, button.btn, .pitch-cta, .service .price-button {
+  border: 1px solid var(--primary) !important; border-radius: 0 !important; box-shadow: none !important; background: var(--primary);
+  font: 600 1rem/1.5 var(--sans) !important; text-transform: uppercase; padding: 1rem 2.5rem; transform: none !important; color: #fff !important;
+}
+.btn:hover, .career-btn:hover, button.btn:hover, .pitch-cta:hover, .service .price-button:hover { background: var(--primary-hover) !important; color: #fff !important; box-shadow: none !important; }
+.btn.secondary, .career-btn.secondary { background: transparent !important; color: var(--primary) !important; }
+.btn.secondary:hover, .career-btn.secondary:hover { background: var(--primary) !important; color: #fff !important; }
+html[data-theme="dark"] .btn, html[data-theme="dark"] .pitch-cta, html[data-theme="dark"] button.btn { background: var(--primary) !important; color: #fff !important; border-color: var(--primary) !important; box-shadow: none !important; }
+html[data-theme="dark"] .btn.secondary { background: transparent !important; color: var(--primary) !important; }
+input, select, textarea { border: 1px solid #ced4da !important; border-radius: 0 !important; }
+input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 .25rem rgba(253,93,20,.25) !important; border-color: var(--primary) !important; }
+html[data-theme="dark"] input, html[data-theme="dark"] select, html[data-theme="dark"] textarea { border-color: var(--rule) !important; background: var(--ground); }
+.pshow-tab, .chips li, .chip span, .cs-badge, .tier-tag { border: 1px solid var(--rule) !important; border-radius: 0 !important; box-shadow: none !important; }
+.tier-tag { background: var(--primary) !important; color: #fff !important; border-color: var(--primary) !important; }
+.benefit-main, .tier-main, .pricing .service.tier-main { background-color: var(--dark) !important; }
+.hero-pitch, .person-card, .guarantee { box-shadow: none !important; border-radius: 0 !important; background: var(--dark) !important; }
+.flip-back { background: var(--primary) !important; }
+.flip-back, .flip-back * { color: #fff !important; }
+.review { background: var(--light); }
+.wb-slide > img { height: clamp(520px, 78vh, 820px) !important; }
+.wb-about-media img { height: 100% !important; }
+@media (max-width: 991.98px) { .wb-about-media { min-height: 0; aspect-ratio: 1062 / 735; margin-right: 3rem; } }
+@media (max-width: 767.98px) { .wb-facts-grid strong { font-size: 1.45rem; } .wb-facts-grid > div { padding: 1.75rem .5rem; } .wb-section { padding-block: 60px; } }
+.wb-center { margin-top: 1rem; }
+.client-soon, .client-soon-home { box-shadow: none !important; border-radius: 0 !important; }
+.benefit-main .why-ico, html[data-theme="dark"] .benefit-main .why-ico { background: var(--primary) !important; }
+.benefit-main .why-ico svg, .benefit-main .why-ico * { color: #fff !important; stroke: #fff; }
+.why-ico { border-radius: 0 !important; box-shadow: none !important; }
+.gyik-ico, .gyik-group:nth-of-type(even) .gyik-ico, .gyik-group:nth-of-type(3n) .gyik-ico { background: var(--primary); color: #fff; border: 0; border-radius: 0; box-shadow: none; }
+html[data-theme="dark"] .gyik-ico { color: #fff; }
+.gyik-group-head { top: 110px; }
+html[data-theme="dark"] .wb-service-item, html[data-theme="dark"] .wb-portfolio-item > a { color: var(--body); }
+html[data-theme="dark"] .wb-footer a { color: rgba(255,255,255,.5); }
+html[data-theme="dark"] .wb-footer a:hover, html[data-theme="dark"] .wb-topinfo-item a:hover { color: var(--primary); }
+html[data-theme="dark"] .wb-topinfo-item a { color: var(--body); }
+html[data-theme="dark"] .wb-footer-social a, html[data-theme="dark"] .wb-footer-bottom .wb-copy a { color: #fff; }
+html[data-theme="dark"] .wb-footer-credit a { color: var(--dark) !important; }
+html[data-theme="dark"] .wb-nav-cta { color: #fff !important; }

@@ -1,5 +1,12 @@
 window.ORS_I18N = {
 "en": {
+"E-mail": "Email",
+"Telefon": "Phone",
+"Kiemelt": "Featured",
+"Előző": "Previous",
+"Következő": "Next",
+"Vissza a tetejére": "Back to top",
+"Morzsamenü": "Breadcrumb",
 "Bemutatkozunk | ORS Digital": "About us | ORS Digital",
 "Ismerd meg Simonyi Örsöt, az ORS Digital alapítóját: így építek egyedi weboldalakat és webshopokat vállalkozásoknak.": "Meet Örs Simonyi, founder of ORS Digital: this is how I build custom websites and web shops for businesses.",
 "Simonyi Örs, az ORS Digital alapítója: egyedi weboldalak és webshopok vállalkozásoknak.": "Örs Simonyi, founder of ORS Digital: custom websites and web shops for businesses.",
@@ -541,6 +548,13 @@ window.ORS_I18N = {
 "Süti és adatkezelés": "Cookies and data"
 },
 "de": {
+"E-mail": "E-Mail",
+"Telefon": "Telefon",
+"Kiemelt": "Highlights",
+"Előző": "Zurück",
+"Következő": "Weiter",
+"Vissza a tetejére": "Nach oben",
+"Morzsamenü": "Brotkrümelnavigation",
 "Bemutatkozunk | ORS Digital": "Über uns | ORS Digital",
 "Ismerd meg Simonyi Örsöt, az ORS Digital alapítóját: így építek egyedi weboldalakat és webshopokat vállalkozásoknak.": "Lerne Örs Simonyi kennen, den Gründer von ORS Digital: So baue ich individuelle Websites und Webshops für Unternehmen.",
 "Simonyi Örs, az ORS Digital alapítója: egyedi weboldalak és webshopok vállalkozásoknak.": "Örs Simonyi, Gründer von ORS Digital: individuelle Websites und Webshops für Unternehmen.",
