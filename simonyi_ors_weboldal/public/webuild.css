@@ -413,3 +413,4 @@ html[data-theme="dark"] .wb-nav-cta { color: #fff !important; }
   .wb-topinfo.is-stuck .wb-topinfo-item h6 { margin-bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .wb-topinfo, .wb-topinfo-item, .wb-topinfo-item > i { transition: none; } }
+.first-card h2 { max-width: 32ch; }
