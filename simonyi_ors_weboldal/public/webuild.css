@@ -401,3 +401,15 @@ html[data-theme="dark"] .wb-topinfo-item a { color: var(--body); }
 html[data-theme="dark"] .wb-footer-social a, html[data-theme="dark"] .wb-footer-bottom .wb-copy a { color: #fff; }
 html[data-theme="dark"] .wb-footer-credit a { color: var(--dark) !important; }
 html[data-theme="dark"] .wb-nav-cta { color: #fff !important; }
+
+/* A felső elérhetőségi sáv görgetéskor is fent marad (a menüsor alatta ragad) */
+@media (min-width: 992px) {
+  .wb-topinfo { position: sticky; top: 0; z-index: 1021; transition: box-shadow .2s; }
+  .topbar.wb-navbar { top: var(--wb-topinfo-h, 83px); }
+  .wb-topinfo-item, .wb-topinfo-item > i { transition: padding .2s, font-size .2s; }
+  .wb-topinfo.is-stuck { box-shadow: 0 .125rem .35rem rgba(0,0,0,.12); }
+  .wb-topinfo.is-stuck .wb-topinfo-item { padding: .45rem 0; }
+  .wb-topinfo.is-stuck .wb-topinfo-item > i { font-size: 1.7rem; }
+  .wb-topinfo.is-stuck .wb-topinfo-item h6 { margin-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .wb-topinfo, .wb-topinfo-item, .wb-topinfo-item > i { transition: none; } }

@@ -34,3 +34,15 @@
     });
   }
 })();
+
+/* Felső elérhetőségi sáv: a menüsor közvetlenül alatta ragad, görgetéskor a sáv összehúzódik. */
+(function () {
+  var info = document.querySelector('.wb-topinfo');
+  if (!info) return;
+  function setH() { document.documentElement.style.setProperty('--wb-topinfo-h', info.offsetHeight + 'px'); }
+  function onScroll() { info.classList.toggle('is-stuck', window.scrollY > 40); }
+  setH(); onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', setH);
+  if ('ResizeObserver' in window) new ResizeObserver(setH).observe(info);
+})();
