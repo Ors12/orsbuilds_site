@@ -24,6 +24,7 @@ Ezek **saját koncepcióprojektek, nem valódi ügyfélmunkák**. A cégek, a v�
 | **PolarKlíma** | Klímaszerelő vállalkozás, Pest megye | [`public/projects/polar-klima/`](public/projects/polar-klima/) |
 | **ThermoFlow** | Épületgépészeti vállalkozás, Szeged | [`public/projects/thermoflow/`](public/projects/thermoflow/) |
 | **SimMosó** | Autómosó időpontfoglalással | [`public/projects/simmoso/`](public/projects/simmoso/) |
+| **Pillér Építő** | Építőipari vállalkozás költségbecslővel | [`public/projects/epitoipar/`](public/projects/epitoipar/) |
 
 ## Futtatás helyben
 

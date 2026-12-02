@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pillér Építő Kft. – Házépítés, felújítás, kivitelezés</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Családi házak, felújítások és ipari épületek kivitelezése fix áron és határidővel.">
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90">
+
+  <!-- Felső sáv -->
+  <div class="topbar d-none d-lg-block">
+    <div class="container d-flex justify-content-between">
+      <span><i class="bi bi-geo-alt"></i> 9021 Győr, Építők útja 12.</span>
+      <span>
+        <a href="tel:+36301234567"><i class="bi bi-telephone"></i> +36 30 123 4567</a>
+        <a href="mailto:info@pillerepito.hu" class="ms-4"><i class="bi bi-envelope"></i> info@pillerepito.hu</a>
+      </span>
+    </div>
+  </div>
+
+  <!-- Navigáció -->
+  <nav id="mainNav" class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#hero">
+        <span class="brand-mark"><i class="bi bi-building"></i></span>
+        PILLÉR<span class="text-accent">ÉPÍTŐ</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Menü">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#szolgaltatasok">Szolgáltatások</a></li>
+          <li class="nav-item"><a class="nav-link" href="#rolunk">Rólunk</a></li>
+          <li class="nav-item"><a class="nav-link" href="#referenciak">Referenciák</a></li>
+          <li class="nav-item"><a class="nav-link" href="#kalkulator">Kalkulátor</a></li>
+          <li class="nav-item ms-lg-3"><a class="btn btn-accent" href="#kapcsolat">Ajánlatkérés</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="hero" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative">
+      <div class="row">
+        <div class="col-lg-8">
+          <span class="eyebrow reveal">Építőipari kivitelezés 2004 óta</span>
+          <h1 class="display-title reveal">Szilárd alapokra<br><span class="text-accent">építünk.</span></h1>
+          <p class="lead reveal">Családi házak, felújítások és ipari épületek – fix áron, határidőre, garanciával.</p>
+          <div class="d-flex flex-wrap gap-3 reveal">
+            <a href="#kapcsolat" class="btn btn-accent btn-lg">Ingyenes felmérés</a>
+            <a href="#referenciak" class="btn btn-outline-light btn-lg">Munkáink</a>
+          </div>
+        </div>
+      </div>
+      <div class="row stats g-0 reveal">
+        <div class="col-6 col-md-3 stat"><strong class="counter" data-target="20">0</strong><span>év tapasztalat</span></div>
+        <div class="col-6 col-md-3 stat"><strong class="counter" data-target="340">0</strong><span>átadott projekt</span></div>
+        <div class="col-6 col-md-3 stat"><strong class="counter" data-target="45">0</strong><span>szakember</span></div>
+        <div class="col-6 col-md-3 stat"><strong class="counter" data-target="10">0</strong><span>év garancia</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Szolgáltatások -->
+  <section id="szolgaltatasok" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Mit csinálunk</span>
+        <h2>Szolgáltatások</h2>
+      </div>
+      <div id="servicesGrid" class="row g-4">
+        <!-- A szolgáltatások a /api/services végpontról töltődnek be -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Rólunk -->
+  <section id="rolunk" class="section section-dark">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal">
+          <div class="about-img">
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=70" alt="Munkavédelmi sisakos építőipari szakember" loading="lazy">
+            <div class="about-badge"><strong>20+</strong><span>év a szakmában</span></div>
+          </div>
+        </div>
+        <div class="col-lg-6 reveal">
+          <span class="eyebrow">Rólunk</span>
+          <h2>Egy kézben a teljes építkezés</h2>
+          <p class="text-soft">Saját csapattal és gépparkkal dolgozunk, így nem adjuk tovább a munkát alvállalkozóknak. Egy kapcsolattartód van végig.</p>
+          <ul class="check-list">
+            <li><i class="bi bi-check2-circle"></i> Fix ár, rejtett költségek nélkül</li>
+            <li><i class="bi bi-check2-circle"></i> Szerződésben vállalt határidő</li>
+            <li><i class="bi bi-check2-circle"></i> Heti fotós beszámoló az építkezésről</li>
+            <li><i class="bi bi-check2-circle"></i> 10 év szerkezeti garancia</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Folyamat -->
+  <section class="section section-tight">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Hogyan dolgozunk</span>
+        <h2>4 lépésben a kulcsátadásig</h2>
+      </div>
+      <div class="row g-4 process">
+        <div class="col-md-6 col-lg-3 reveal"><div class="step"><span>01</span><h5>Felmérés</h5><p>Kimegyünk, felmérjük, meghallgatjuk az elképzelést.</p></div></div>
+        <div class="col-md-6 col-lg-3 reveal"><div class="step"><span>02</span><h5>Ajánlat</h5><p>Tételes, fix árajánlat ütemtervvel.</p></div></div>
+        <div class="col-md-6 col-lg-3 reveal"><div class="step"><span>03</span><h5>Kivitelezés</h5><p>Saját csapat, heti beszámolóval.</p></div></div>
+        <div class="col-md-6 col-lg-3 reveal"><div class="step"><span>04</span><h5>Átadás</h5><p>Kulcsátadás, dokumentáció, garancia.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Referenciák -->
+  <section id="referenciak" class="section section-alt">
+    <div class="container">
+      <div class="section-head d-md-flex justify-content-between align-items-end reveal">
+        <div>
+          <span class="eyebrow">Referenciák</span>
+          <h2>Legutóbbi munkáink</h2>
+        </div>
+        <div class="filters" role="group" aria-label="Szűrés kategóriára">
+          <button class="filter-btn active" data-filter="all">Összes</button>
+          <button class="filter-btn" data-filter="uj">Új építés</button>
+          <button class="filter-btn" data-filter="felujitas">Felújítás</button>
+          <button class="filter-btn" data-filter="ipari">Ipari</button>
+        </div>
+      </div>
+      <div id="projectsGrid" class="row g-4">
+        <!-- A referenciák a /api/projects végpontról töltődnek be -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Kalkulátor -->
+  <section id="kalkulator" class="section section-dark">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-5 reveal">
+          <span class="eyebrow">Költségbecslés</span>
+          <h2>Mennyibe kerülne?</h2>
+          <p class="text-soft">Kapj gyors, tájékoztató árat néhány adat alapján. A pontos árat helyszíni felmérés után adjuk meg.</p>
+        </div>
+        <div class="col-lg-7 reveal">
+          <form id="estimateForm" class="calc-card" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="estType">Munka típusa</label>
+                <select id="estType" name="type" class="form-select">
+                  <option value="csaladi_haz">Családi ház építése</option>
+                  <option value="felujitas">Teljes felújítás</option>
+                  <option value="tetoter">Tetőtér-beépítés</option>
+                  <option value="homlokzat">Homlokzati hőszigetelés</option>
+                  <option value="burkolas">Burkolás</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="estQuality">Kivitelezési szint</label>
+                <select id="estQuality" name="quality" class="form-select">
+                  <option value="alap">Alap</option>
+                  <option value="standard" selected>Standard</option>
+                  <option value="premium">Prémium</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label d-flex justify-content-between" for="estArea">
+                  Terület <span><output id="areaOut">120</output> m²</span>
+                </label>
+                <input id="estArea" name="area" type="range" class="form-range" min="10" max="400" step="5" value="120">
+              </div>
+            </div>
+            <div class="calc-result" aria-live="polite">
+              <small>Becsült nettó költség</small>
+              <div id="estResult">–</div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kapcsolat -->
+  <section id="kapcsolat" class="section">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-5 reveal">
+          <span class="eyebrow">Kapcsolat</span>
+          <h2>Kérj ingyenes ajánlatot</h2>
+          <p class="text-muted">Írd le röviden, mit szeretnél – 24 órán belül visszahívunk.</p>
+          <div class="contact-item"><i class="bi bi-telephone"></i><div><small>Telefon</small><a href="tel:+36301234567">+36 30 123 4567</a></div></div>
+          <div class="contact-item"><i class="bi bi-envelope"></i><div><small>E-mail</small><a href="mailto:info@pillerepito.hu">info@pillerepito.hu</a></div></div>
+          <div class="contact-item"><i class="bi bi-clock"></i><div><small>Nyitvatartás</small><span>H–P: 7:00–17:00</span></div></div>
+        </div>
+        <div class="col-lg-7 reveal">
+          <form id="contactForm" class="contact-card" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="name">Név *</label>
+                <input id="name" name="name" class="form-control" required>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="email">E-mail *</label>
+                <input id="email" name="email" type="email" class="form-control" required>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="phone">Telefon</label>
+                <input id="phone" name="phone" type="tel" class="form-control">
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="service">Szolgáltatás</label>
+                <select id="service" name="service" class="form-select">
+                  <option value="">Válassz…</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="message">Üzenet *</label>
+                <textarea id="message" name="message" rows="4" class="form-control" required></textarea>
+                <div class="invalid-feedback"></div>
+              </div>
+              <!-- Spam-csapda, rejtett mező -->
+              <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div class="col-12">
+                <button type="submit" class="btn btn-accent btn-lg w-100">
+                  <span class="btn-text">Ajánlatot kérek</span>
+                  <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+                </button>
+                <div id="formAlert" class="mt-3" role="alert"></div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lábléc -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4 footer-top">
+        <div class="col-lg-4">
+          <a class="navbar-brand text-white" href="#hero"><span class="brand-mark"><i class="bi bi-building"></i></span> PILLÉR<span class="text-accent">ÉPÍTŐ</span></a>
+          <p class="mt-3 mb-0">Házépítés, felújítás és ipari kivitelezés fix áron, határidőre.</p>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h6 class="footer-title">Oldalak</h6>
+          <nav class="footer-nav" aria-label="Lábléc navigáció">
+            <a href="#hero">Főoldal</a>
+            <a href="#szolgaltatasok">Szolgáltatások</a>
+            <a href="#rolunk">Rólunk</a>
+            <a href="#referenciak">Referenciák</a>
+            <a href="#kalkulator">Kalkulátor</a>
+            <a href="#kapcsolat">Kapcsolat</a>
+          </nav>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h6 class="footer-title">Elérhetőség</h6>
+          <ul class="footer-contact">
+            <li><i class="bi bi-telephone"></i> <a href="tel:+36301234567">+36 30 123 4567</a></li>
+            <li><i class="bi bi-envelope"></i> <a href="mailto:info@pillerepito.hu">info@pillerepito.hu</a></li>
+            <li><i class="bi bi-geo-alt"></i> 9021 Győr, Építők útja 12.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-bottom mb-0">© <span id="year"></span> Pillér Építő Kft. Minden jog fenntartva.</p>
+      <p class="footer-bottom mb-0 pt-2"><small>Mintaprojekt: kitalált cég és mintaadatok, az ORS Digital bemutató munkája. Az ajánlatkérő űrlap nem küld üzenetet.</small></p>
+    </div>
+  </footer>
+
+  <a href="#hero" class="to-top" aria-label="Vissza a tetejére"><i class="bi bi-arrow-up"></i></a>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
