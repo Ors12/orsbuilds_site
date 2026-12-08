@@ -12,7 +12,7 @@ export const config = {
     maxDaysAhead: 90,
     services: {
       'Weboldal': 30,
-      'Webshop': 60,
+      'Több oldalas weboldal': 60,
       'Karbantartás és szerkesztés': 30,
       'Egyéb': 30,
     },

@@ -6,7 +6,7 @@ import { availableTimes, bookingDateIsValid, bookingDuration, bookingIsInFuture,
 const now = new Date('2026-11-18T09:00:00Z');
 
 test('szolgáltatás időtartama', () => {
-  assert.equal(bookingDuration('Webshop'), 60);
+  assert.equal(bookingDuration('Több oldalas weboldal'), 60);
   assert.equal(bookingDuration('constructor'), 0);
   assert.equal(bookingDuration('nincs ilyen'), 0);
 });
@@ -34,10 +34,10 @@ test('mai napon csak a jövőbeli időpontok, zárásig', () => {
 });
 
 test('jövőbeli nap: foglalt cellák kizárják az átfedő kezdéseket', () => {
-  const all = availableTimes('2026-11-19', 'Webshop', new Set(), now);
+  const all = availableTimes('2026-11-19', 'Több oldalas weboldal', new Set(), now);
   assert.equal(all[0], '09:00');
   assert.equal(all.at(-1), '16:00'); // 60 perc, 17:00-ig
-  const withBooking = availableTimes('2026-11-19', 'Webshop', new Set(['10:00', '10:30']), now);
+  const withBooking = availableTimes('2026-11-19', 'Több oldalas weboldal', new Set(['10:00', '10:30']), now);
   assert.ok(!withBooking.includes('09:30')); // 09:30–10:30 átfed
   assert.ok(!withBooking.includes('10:00'));
   assert.ok(!withBooking.includes('10:30'));
@@ -61,7 +61,7 @@ test('lemondhatóság: csak a jövőbeli kezdés', () => {
 });
 
 test('bármely lefoglalt kezdés, bármely szolgáltatással, mindenki más számára foglalt lesz', () => {
-  const services = ['Weboldal', 'Webshop', 'Karbantartás és szerkesztés', 'Egyéb'];
+  const services = ['Weboldal', 'Több oldalas weboldal', 'Karbantartás és szerkesztés', 'Egyéb'];
   for (const bookedService of services) {
     for (const time of availableTimes('2026-11-19', bookedService, new Set(), now)) {
       const taken = new Set(cellsFor(time, bookingDuration(bookedService)));
