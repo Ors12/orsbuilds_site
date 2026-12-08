@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://sajat-domain.hu/sitemap.xml
+Disallow: /projects/
+Sitemap: https://orsdigital.hu/sitemap.xml

@@ -94,7 +94,7 @@ async function handleContact({ field, name, email, phone, ip }) {
     replyTo: config.recipient,
     replyToName: config.fromName,
     subject: 'Megkaptam az üzenetedet – ORS Digital',
-    text: `Kedves ${name}!\n\nKöszönöm az üzenetedet, megkaptam. Hamarosan, általában 1–2 munkanapon belül válaszolok.\n\nTéma: ${service}\nÜzeneted:\n${message}\n\nHa közben eszedbe jut valami, válaszolj erre az e-mailre.\n\nÜdvözlettel,\nSimonyi Örs\norsbuilds`,
+    text: `Kedves ${name}!\n\nKöszönöm az üzenetedet, megkaptam. Hamarosan, általában 1–2 munkanapon belül válaszolok.\n\nTéma: ${service}\nÜzeneted:\n${message}\n\nHa közben eszedbe jut valami, válaszolj erre az e-mailre.\n\nÜdvözlettel,\nSimonyi Örs\nORS Digital`,
   }).catch((error) => console.error('orsbuilds contact confirmation email error:', error?.message));
   return redirect(config.successUrl);
 }
@@ -168,7 +168,7 @@ async function handleBooking({ field, name, email, phone, ip }) {
     replyTo: config.recipient,
     replyToName: config.fromName,
     subject: 'Időpontfoglalás visszaigazolása – ORS Digital',
-    text: `Kedves ${name}!\n\nSikeresen rögzítettük az időpontfoglalásodat.\n\nSzolgáltatás: ${service}\nIdőpont: ${dateLabel}, ${time} (magyar idő)\nIdőtartam: ${duration} perc\nFoglalási azonosító: ${id}\n\nLemondás: a weboldalon, az időpontfoglalás alatti „Időpont lemondása” űrlapon add meg az azonosítót és ezt az e-mail-címet. Kérdés vagy módosítás esetén válaszolj erre az e-mailre.\n\nÜdvözlettel,\norsbuilds`,
+    text: `Kedves ${name}!\n\nSikeresen rögzítettük az időpontfoglalásodat.\n\nSzolgáltatás: ${service}\nIdőpont: ${dateLabel}, ${time} (magyar idő)\nIdőtartam: ${duration} perc\nFoglalási azonosító: ${id}\n\nLemondás: a weboldalon, az időpontfoglalás alatti „Időpont lemondása” űrlapon add meg az azonosítót és ezt az e-mail-címet. Kérdés vagy módosítás esetén válaszolj erre az e-mailre.\n\nÜdvözlettel,\nORS Digital`,
   }).catch((error) => { console.error('orsbuilds booking confirmation email error:', error?.message); mailErrors.push('customer'); });
 
   const query = new URLSearchParams({ id });
