@@ -19,7 +19,6 @@ export const config = {
   },
   contactTopics: [
     'Új weboldal készítése',
-    'Webshop készítése',
     'Meglévő weboldal továbbfejlesztése',
     'Hiba javítása vagy karbantartás',
     'Egyéb kérdés / együttműködés',
