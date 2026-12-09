@@ -21,7 +21,7 @@ a{color:#111;text-decoration:none} ol,ul{padding-left:18pt} .legal-form p{margin
 section{break-inside:auto}'''
 def doc(title, inner): return f'<!doctype html><html lang="hu"><meta charset="utf-8"><title>{title}</title><style>{CSS}</style><body>{inner}</body></html>'
 aszf = doc('Általános Szerződési Feltételek', f'<h1>Általános Szerződési Feltételek</h1><p>{head_p}</p>{main_body}{mel}')
-nyil = doc('Elállási nyilatkozat (minta)', mel.replace('<h2>', '<h1>').replace('</h2>', '</h1>'))
+nyil = doc('Elállási nyilatkozat', mel.replace('<h2>', '<h1>').replace('</h2>', '</h1>'))
 foot = '<div style="font-size:8px;width:100%;text-align:center;color:#666">Simonyi Attila Örs · info.orsdigital@gmail.com · <span class="pageNumber"></span>/<span class="totalPages"></span></div>'
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page()
