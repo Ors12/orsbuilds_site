@@ -437,3 +437,8 @@ html[data-theme="dark"] .cookie-card .cookie-title { color: #fff; }
 html[data-theme="dark"] .cookie-card p { color: #c9d2e3; }
 html[data-theme="dark"] .cookie-btn { background: transparent; }
 html[data-theme="dark"] .cookie-btn-fill { background: var(--primary); }
+
+.legal-download { margin: 18px 0 0; }
+.legal-download .btn { display: inline-block; padding: 10px 20px; font-weight: 700; border: 2px solid var(--primary); color: var(--primary); background: transparent; text-decoration: none; }
+.legal-download .btn:hover { background: var(--primary); color: #fff; }
+@media print { .legal-download { display: none; } }
