@@ -264,7 +264,7 @@ if (bookingDate && bookingPackage && bookingTime && bookingAvailability && booki
     phones.forEach(function (s, j) { s.classList.add('js-ready'); s.classList.toggle('on', j === k); });
     tabs.forEach(function (t, j) { t.classList.toggle('on', j === k); t.setAttribute('aria-selected', String(j === k)); });
     caps.forEach(function (c, j) { c.classList.toggle('on', j === k); });
-    url.textContent = 'projects/' + slides[k].dataset.slug;
+    url.textContent = 'orsdigital.hu/projects/' + slides[k].dataset.slug;
     paintShot();
   }
   function tick() {

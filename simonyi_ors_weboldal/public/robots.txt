@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /projects/
+Sitemap: https://orsdigital.hu/sitemap.xml
