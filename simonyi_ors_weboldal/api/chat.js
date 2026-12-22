@@ -11,7 +11,7 @@ export async function POST(request) {
     if (Number(request.headers.get('content-length') || 0) > 8192) return json({ error: 'Túl nagy kérés.' }, 413);
     if (!isSameOrigin(request)) return json({ error: 'Csak erről a weboldalról érhető el.' }, 403);
 
-    const key = process.env.OPENAI_API_KEY;
+    const key = process.env.GEMINI_API_KEY;
     if (!key) return json({ reply: FALLBACK }, 503);
 
     let body;
@@ -23,14 +23,14 @@ export async function POST(request) {
       return json({ reply: 'Kérlek, várj néhány másodpercet a következő kérdés előtt.' }, 429);
     }
 
-    const upstream = await fetch('https://api.openai.com/v1/chat/completions', {
+    const model = (process.env.GEMINI_MODEL || 'gemini-flash-lite-latest').replace(/[^a-zA-Z0-9._-]/g, '');
+    const upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({
-        model: process.env.OPENAI_MODEL || 'gpt-4o-mini',
-        temperature: 0.3,
-        max_tokens: 350,
-        messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...messages],
+        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents: messages.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
+        generationConfig: { temperature: 0.3, maxOutputTokens: 700 },
       }),
       signal: AbortSignal.timeout(20000),
     });
@@ -39,7 +39,8 @@ export async function POST(request) {
       return json({ reply: FALLBACK }, 502);
     }
     const data = await upstream.json();
-    const reply = String(data?.choices?.[0]?.message?.content || '').trim().slice(0, 1500);
+    const parts = data?.candidates?.[0]?.content?.parts || [];
+    const reply = parts.map((p) => (typeof p.text === 'string' ? p.text : '')).join('').trim().slice(0, 1500);
     return json({ reply: reply || FALLBACK });
   } catch (error) {
     console.error('orsbuilds chat error:', error?.message);
