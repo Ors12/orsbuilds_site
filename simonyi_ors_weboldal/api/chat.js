@@ -24,16 +24,24 @@ export async function POST(request) {
     }
 
     const model = (process.env.GEMINI_MODEL || 'gemini-flash-lite-latest').replace(/[^a-zA-Z0-9._-]/g, '');
-    const upstream = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    const now = new Intl.DateTimeFormat('hu-HU', { dateStyle: 'full', timeStyle: 'short', timeZone: 'Europe/Budapest' }).format(new Date());
+    const request_ = (withSearch) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        systemInstruction: { parts: [{ text: `${SYSTEM_PROMPT}\n\nA pontos mostani időpont (Magyarország): ${now}.` }] },
         contents: messages.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
+        ...(withSearch ? { tools: [{ google_search: {} }] } : {}),
         generationConfig: { temperature: 0.3, maxOutputTokens: 700 },
       }),
-      signal: AbortSignal.timeout(20000),
+      signal: AbortSignal.timeout(25000),
     });
+    // Élő adatokhoz (időjárás, hírek) Google-kereséssel; ha az nem elérhető, keresés nélkül próbáljuk újra.
+    let upstream = await request_(true);
+    if (!upstream.ok) {
+      console.error('orsbuilds chat search error:', upstream.status);
+      upstream = await request_(false);
+    }
     if (!upstream.ok) {
       console.error('orsbuilds chat upstream error:', upstream.status);
       return json({ reply: FALLBACK }, 502);
