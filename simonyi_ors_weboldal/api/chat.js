@@ -23,9 +23,10 @@ export async function POST(request) {
       return json({ reply: 'Kérlek, várj néhány másodpercet a következő kérdés előtt.' }, 429);
     }
 
-    const model = (process.env.GEMINI_MODEL || 'gemini-flash-lite-latest').replace(/[^a-zA-Z0-9._-]/g, '');
+    const wanted = (process.env.GEMINI_MODEL || '').replace(/[^a-zA-Z0-9._-]/g, '');
+    const models = [...new Set([wanted, 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'].filter(Boolean))];
     const now = new Intl.DateTimeFormat('hu-HU', { dateStyle: 'full', timeStyle: 'short', timeZone: 'Europe/Budapest' }).format(new Date());
-    const request_ = (withSearch) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    const call = (model, withSearch) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({
@@ -34,18 +35,22 @@ export async function POST(request) {
         ...(withSearch ? { tools: [{ google_search: {} }] } : {}),
         generationConfig: { temperature: 0.3, maxOutputTokens: 1600 },
       }),
-      signal: AbortSignal.timeout(25000),
+      signal: AbortSignal.timeout(12000),
     });
-    // Élő adatokhoz (időjárás, hírek) Google-kereséssel; ha az nem elérhető, keresés nélkül próbáljuk újra.
-    let upstream = await request_(true);
-    if (!upstream.ok) {
-      console.error('orsbuilds chat search error:', upstream.status);
-      upstream = await request_(false);
+    // Sorrend: beállított modell keresővel, majd anélkül, aztán a tartalék modellek. Túlterhelés (503/429) esetén a következő próbálkozás jön.
+    let upstream = null;
+    outer: for (const model of models) {
+      for (const withSearch of [true, false]) {
+        try {
+          const res = await call(model, withSearch);
+          if (res.ok) { upstream = res; break outer; }
+          console.error(`orsbuilds chat ${model}${withSearch ? '+search' : ''} error:`, res.status);
+        } catch (err) {
+          console.error(`orsbuilds chat ${model} failed:`, err?.name);
+        }
+      }
     }
-    if (!upstream.ok) {
-      console.error('orsbuilds chat upstream error:', upstream.status);
-      return json({ reply: FALLBACK }, 502);
-    }
+    if (!upstream) return json({ reply: FALLBACK }, 502);
     const data = await upstream.json();
     const parts = data?.candidates?.[0]?.content?.parts || [];
     const reply = parts.map((p) => (typeof p.text === 'string' ? p.text : '')).join('').trim().slice(0, 3000);

@@ -74,5 +74,10 @@
       "destination": "/bemutatkozunk.html",
       "permanent": true
     }
-  ]
+  ],
+  "functions": {
+    "api/chat.js": {
+      "maxDuration": 30
+    }
+  }
 }
