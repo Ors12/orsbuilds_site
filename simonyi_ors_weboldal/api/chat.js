@@ -32,7 +32,7 @@ export async function POST(request) {
         systemInstruction: { parts: [{ text: `${SYSTEM_PROMPT}\n\nA pontos mostani időpont (Magyarország): ${now}.` }] },
         contents: messages.map((m) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
         ...(withSearch ? { tools: [{ google_search: {} }] } : {}),
-        generationConfig: { temperature: 0.3, maxOutputTokens: 700 },
+        generationConfig: { temperature: 0.3, maxOutputTokens: 1600 },
       }),
       signal: AbortSignal.timeout(25000),
     });
@@ -48,7 +48,7 @@ export async function POST(request) {
     }
     const data = await upstream.json();
     const parts = data?.candidates?.[0]?.content?.parts || [];
-    const reply = parts.map((p) => (typeof p.text === 'string' ? p.text : '')).join('').trim().slice(0, 1500);
+    const reply = parts.map((p) => (typeof p.text === 'string' ? p.text : '')).join('').trim().slice(0, 3000);
     return json({ reply: reply || FALLBACK });
   } catch (error) {
     console.error('orsbuilds chat error:', error?.message);
