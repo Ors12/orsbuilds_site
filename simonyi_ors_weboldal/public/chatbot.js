@@ -17,6 +17,13 @@
     return e;
   }
 
+  var PERSON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21c0-4.7 3.8-7.6 8.5-7.6s8.5 2.9 8.5 7.6z" fill="currentColor"/></svg>';
+  function avatar(cls) {
+    var a = el('span', 'ors-avatar' + (cls ? ' ' + cls : ''));
+    a.innerHTML = PERSON;
+    return a;
+  }
+
   var btn = el('button', 'ors-chat-btn');
   btn.type = 'button';
   btn.setAttribute('aria-label', L.open);
@@ -29,9 +36,12 @@
   panel.hidden = true;
 
   var head = el('div', 'ors-chat-head');
-  var ht = el('div');
-  ht.appendChild(el('strong', '', L.title));
-  ht.appendChild(el('span', '', L.sub));
+  var ht = el('div', 'ors-chat-who');
+  var htext = el('div');
+  htext.appendChild(el('strong', '', L.title));
+  htext.appendChild(el('span', '', L.sub));
+  ht.appendChild(avatar('big'));
+  ht.appendChild(htext);
   var x = el('button', 'ors-chat-x', '×');
   x.type = 'button';
   x.setAttribute('aria-label', L.close);
@@ -62,7 +72,14 @@
 
   function add(role, text) {
     var m = el('div', 'ors-msg ' + role, text);
-    log.appendChild(m);
+    if (role.indexOf('bot') === 0) {
+      var row = el('div', 'ors-row');
+      row.appendChild(avatar());
+      row.appendChild(m);
+      log.appendChild(row);
+    } else {
+      log.appendChild(m);
+    }
     log.scrollTop = log.scrollHeight;
     return m;
   }

@@ -472,3 +472,11 @@ html[data-theme="dark"] .cookie-btn-fill { background: var(--primary); }
 .ors-chat-note { font-size: 11.5px; line-height: 1.4; padding: 8px 14px 10px; color: #5b6578; background: #fff; }
 @media (max-width: 520px) { .ors-chat { right: 8px; bottom: 8px; width: calc(100vw - 16px); height: min(80vh, 560px); } }
 @media (prefers-reduced-motion: reduce) { .ors-chat { animation: none; } .ors-chat-btn { transition: none; } }
+
+.ors-chat-who { display: flex; align-items: center; gap: 12px; }
+.ors-avatar { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; overflow: hidden; }
+.ors-avatar svg { width: 20px; height: 20px; margin-top: 3px; }
+.ors-avatar.big { width: 44px; height: 44px; border: 2px solid rgba(255,255,255,.35); }
+.ors-avatar.big svg { width: 28px; height: 28px; }
+.ors-row { display: flex; align-items: flex-end; gap: 8px; align-self: flex-start; max-width: 92%; }
+.ors-row .ors-msg { max-width: none; }
